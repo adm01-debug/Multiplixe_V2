@@ -100,7 +100,7 @@ Responda sempre em PT-BR.
 ## Serviços
 - **Lovable / Vercel** — ler `docs/agentes/lovable-vercel.md` ao confirmar deploy, mexer em env var, domínio
   ou edge function. Lovable é o autor do código e o dono de `.env`, migrations e secrets; Vercel
-  (`multiplixe-v2`, team `juca1`) é o deploy automático da `main`; edge functions sobem pelo Lovable.
+  (`multiplixe-v2`, team `tipromos-projects`) é o deploy automático da `main`; edge functions sobem pelo Lovable.
 - **GitHub** — ler `docs/agentes/github-ci.md` ao mexer em settings, branch protection ou workflows. Hoje:
   zero workflow, zero branch protection, merge livre (squash/merge/rebase ligados).
 - **Regras de domínio** — ler `docs/agentes/regras-dominio.md` ao mexer em login, papéis, XP/gamificação,

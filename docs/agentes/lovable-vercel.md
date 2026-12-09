@@ -16,7 +16,7 @@ Ler quando for confirmar um deploy, mexer em env var, domínio, secret ou edge f
 | O que | Valor |
 |---|---|
 | Projeto | `multiplixe-v2` (`prj_bw8OHGc1S6P0UsffiZcvEpYnYRlp`) |
-| Team | `tipromos-projects` (`team_RYtxTa2SnebW6ylLtaurvM2K`) |
+| Team | `promo-brindes-2027` (`team_MhzzrRgj5WOTw9VgJ1lmV9HD`) |
 | Framework / Node | `vite` · Node **24.x** |
 | Domínios | `multiplixe-v2.vercel.app` (homepage do repo), `multiplixe-v2-juca1.vercel.app`, `multiplixe-v2-git-main-juca1.vercel.app` — **nenhum domínio próprio** |
 | Proteção | `ssoProtection: all_except_custom_domains` (URLs `.vercel.app` exigem login Vercel) · password protection off · trusted IPs off |

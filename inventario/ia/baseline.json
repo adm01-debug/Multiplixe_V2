@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "f9b585aea7d11053259514f8ba1f58aeab7acc47",
-  "branch": "claude/chore-push-chave-do-cofre-261227-1645",
-  "data_commit": "2026-12-27T17:09:32-03:00",
+  "commit": "61359b65986cb0328657a3cea6e4145b43f89839",
+  "branch": "claude/fix-push-fila-so-com-aparelho-261227-1724",
+  "data_commit": "2026-12-27T17:14:28-03:00",
   "ultimos_commits": [
+   "61359b6 fix(push): aviso so conta como enviado se algum aparelho foi chamado",
    "f9b585a chore(push): chave publica das notificacoes passa a ser lida do cofre",
    "d42df8c fix(push): mostra o erro real quando a leitura da chave falha (#143)",
    "b565e93 docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#142)",
@@ -14,8 +15,7 @@
    "193d12f docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#139)",
    "7f240a7 feat: login com Microsoft no mesmo fluxo do Google (INT-003) (#138)",
    "66fcca1 fix: passo de PR do inventario nao derruba mais o run (#137)",
-   "99641d1 fix: link do reset de senha aponta para o app, nao para o dominio do Lovable (#136)",
-   "b82c00f chore(inventario): estado real regerado [auto] (#135)"
+   "99641d1 fix: link do reset de senha aponta para o app, nao para o dominio do Lovable (#136)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -32,15 +32,15 @@
    },
    {
     "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -75,11 +75,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/lovable-vercel.md",
-    "mudancas": 8
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "inventario/estado/edges.json",
+    "arquivo": "docs/agentes/lovable-vercel.md",
     "mudancas": 8
    },
    {
@@ -103,7 +103,7 @@
  "contagens": {
   "arquivos": 689,
   "arquivos_de_codigo": 559,
-  "linhas_de_codigo": 79316,
+  "linhas_de_codigo": 79358,
   "componentes": 249,
   "hooks": 150,
   "paginas": 28,

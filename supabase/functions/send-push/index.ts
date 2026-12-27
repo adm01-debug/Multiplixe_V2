@@ -17,7 +17,9 @@ Deno.serve(async (req) => {
 
   // A chave privada VAPID fica no Vault; só a edge (service_role) consegue ler.
   const { data: chavePrivada, error: erroSegredo } = await admin.rpc("push_chave_privada");
-  if (erroSegredo || !chavePrivada) return resposta(500, { error: "vapid_private_key not configured" });
+  // Falha ao ler não é chave ausente: devolver o erro do banco, senão a causa fica escondida.
+  if (erroSegredo) return resposta(500, { error: `push_chave_privada: ${erroSegredo.message}` });
+  if (!chavePrivada) return resposta(500, { error: "vapid_private_key not configured" });
 
   const { data: chavePublica } = await admin.rpc("push_vapid_public_key");
   const assunto = Deno.env.get("PUSH_VAPID_SUBJECT") ?? "mailto:contato@promobrindes.com.br";

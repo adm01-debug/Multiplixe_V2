@@ -4,7 +4,7 @@
   "resumo": {
     "edges": 13,
     "sem_chamador_no_repo": 3,
-    "segredos_distintos": 7
+    "segredos_distintos": 8
   },
   "sem_chamador_no_repo": [
     "cleanup-security-logs",
@@ -13,6 +13,7 @@
   ],
   "segredos_lidos_pelas_edges": [
     "APP_PUBLIC_URL",
+    "APP_URL",
     "LOVABLE_API_KEY",
     "PUSH_VAPID_SUBJECT",
     "RESEND_API_KEY",
@@ -81,8 +82,9 @@
       "sem_chamador": false
     },
     "approve-password-reset": {
-      "linhas": 187,
+      "linhas": 190,
       "segredos_lidos": [
+        "APP_URL",
         "RESEND_API_KEY",
         "SUPABASE_SERVICE_ROLE_KEY",
         "SUPABASE_URL"
@@ -220,7 +222,7 @@
       "sem_chamador": true
     },
     "send-push": {
-      "linhas": 72,
+      "linhas": 74,
       "segredos_lidos": [
         "PUSH_VAPID_SUBJECT",
         "SUPABASE_SERVICE_ROLE_KEY",

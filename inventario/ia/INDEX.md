@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `b565e93f2ee34974d58fac0eba5154a9f1b0d567` · branch `claude/fix-erro-real-do-push-261227-1621` · 2026-12-11T10:16:01-03:00
+Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so-com-fila-261227-1621` · 2026-12-27T17:38:08-03:00
 
 ## Como usar
 
@@ -21,13 +21,13 @@ Commit: `b565e93f2ee34974d58fac0eba5154a9f1b0d567` · branch `claude/fix-erro-re
 
 | | |
 |---|---|
-| arquivos (codigo) | 688 (559) |
+| arquivos (codigo) | 689 (559) |
 | linhas de codigo | 79308 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 249 / 150 |
 | arquivos de teste | 104 |
 | edge functions | 13 |
-| tabelas / migrations | 77 / 100 |
+| tabelas / migrations | 77 / 101 |
 
 ## Divida medida
 
@@ -79,14 +79,14 @@ Commit: `b565e93f2ee34974d58fac0eba5154a9f1b0d567` · branch `claude/fix-erro-re
 | `export-user-data` | 64 | SUPABASE_ANON_KEY, SUPABASE_URL | 1 | certificates, notifications, profiles, user_achievements, user_course_progress |
 | `generate-certificate` | 211 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | user_course_progress, user_quiz_attempts |
 | `generate-sitemap` | 72 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
-| `send-push` | 74 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | notifications, push_subscriptions |
+| `send-push` | 74 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | notifications, push_subscriptions |
 | `send-security-alert` | 166 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | notifications, security_alerts, user_roles |
-| `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | webhook_deliveries |
+| `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | webhook_deliveries |
 | `weekly-admin-digest` | 285 | RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | courses, profiles, user_course_progress, user_lesson_progress, user_roles, user_streaks, user_xp_history |
 
 ## Banco (declarado pelo repo)
 
-77 tabelas · 215 policies · 116 funcoes · 9 cron jobs · 1 bucket(s) · 100 migrations
+77 tabelas · 215 policies · 116 funcoes · 9 cron jobs · 1 bucket(s) · 101 migrations
 
 > nada aqui prova o banco ao vivo: types.ts e uma foto do momento em que o Lovable o gerou e o replay e o que o repo pediu. Para o estado real: scripts/inventario/banco.sql + gerar-banco.mjs.
 
@@ -127,14 +127,14 @@ Commit: `b565e93f2ee34974d58fac0eba5154a9f1b0d567` · branch `claude/fix-erro-re
 ## Mexido nos ultimos 90 dias
 
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (60)
-- `inventario/estado/schema-declarado.json` (34)
+- `inventario/estado/schema-declarado.json` (35)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/ia/baseline.json` (23)
-- `inventario/ia/INDEX.md` (23)
-- `inventario/ia/manifest.json` (23)
+- `inventario/ia/baseline.json` (25)
+- `inventario/ia/INDEX.md` (25)
+- `inventario/ia/manifest.json` (25)
 - `inventario/estado/rotas.json` (22)
+- `inventario/ia/componentes.json` (21)
 - `docs/agentes/regras-dominio.md` (20)
-- `inventario/ia/componentes.json` (20)
 - `inventario/ia/grafo.json` (19)
 
 ## Scripts npm

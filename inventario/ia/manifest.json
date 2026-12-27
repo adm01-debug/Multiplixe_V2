@@ -1,20 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "gerado_em": "2026-12-27T19:23:04.529Z",
- "commit": "b565e93f2ee34974d58fac0eba5154a9f1b0d567",
- "branch": "claude/fix-erro-real-do-push-261227-1621",
+ "gerado_em": "2026-12-27T20:09:32.918Z",
+ "commit": "7d595ae769012b60535553e016467e5f1facbbf4",
+ "branch": "claude/chore-push-chave-do-cofre-261227-1645",
  "gerador": "scripts/ai-context/gerar.mjs",
  "node": "v24.19.0",
  "arquivos": {
-  "INDEX.md": "ce968bf8c96cdc53",
-  "baseline.json": "0e9765cf48a58322",
+  "INDEX.md": "6065738575706f99",
+  "baseline.json": "7c70e79d29ad2b23",
   "componentes.json": "04db02efa923c81e",
   "grafo.json": "a08ef6f0e5f34456",
   "hooks.json": "2a248691654c642b"
  },
  "contagens": {
-  "arquivos": 688,
+  "arquivos": 689,
   "arquivos_de_codigo": 559,
   "linhas_de_codigo": 79308,
   "componentes": 249,
@@ -24,7 +24,7 @@
   "edge_functions": 13,
   "rotas": 28,
   "tabelas": 77,
-  "migrations": 100
+  "migrations": 101
  },
  "erros": []
 }

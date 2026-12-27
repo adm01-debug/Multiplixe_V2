@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `4bad210177b6cb6c70c206d8c8506065c7f7e5f9` · branch `main` · 2026-11-28T13:08:17-03:00
+Commit: `b565e93f2ee34974d58fac0eba5154a9f1b0d567` · branch `claude/fix-erro-real-do-push-261227-1621` · 2026-12-11T10:16:01-03:00
 
 ## Como usar
 
@@ -22,7 +22,7 @@ Commit: `4bad210177b6cb6c70c206d8c8506065c7f7e5f9` · branch `main` · 2026-11-2
 | | |
 |---|---|
 | arquivos (codigo) | 688 (559) |
-| linhas de codigo | 79238 |
+| linhas de codigo | 79308 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 249 / 150 |
 | arquivos de teste | 104 |
@@ -73,13 +73,13 @@ Commit: `4bad210177b6cb6c70c206d8c8506065c7f7e5f9` · branch `main` · 2026-11-2
 | `admin-user-actions` | 156 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | profiles, user_roles |
 | `ai-playbook-summarize` | 76 | LOVABLE_API_KEY | 1 | — |
 | `ai-quiz-generator` | 141 | LOVABLE_API_KEY, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | — |
-| `approve-password-reset` | 187 | RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | password_reset_requests, user_roles |
+| `approve-password-reset` | 190 | APP_URL, RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | password_reset_requests, user_roles |
 | `cleanup-security-logs` | 67 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | user_roles |
 | `detect-new-device` | 287 | RESEND_API_KEY, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | known_devices, security_alerts |
 | `export-user-data` | 64 | SUPABASE_ANON_KEY, SUPABASE_URL | 1 | certificates, notifications, profiles, user_achievements, user_course_progress |
 | `generate-certificate` | 211 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | user_course_progress, user_quiz_attempts |
 | `generate-sitemap` | 72 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
-| `send-push` | 72 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | notifications, push_subscriptions |
+| `send-push` | 74 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | notifications, push_subscriptions |
 | `send-security-alert` | 166 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | notifications, security_alerts, user_roles |
 | `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | webhook_deliveries |
 | `weekly-admin-digest` | 285 | RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | courses, profiles, user_course_progress, user_lesson_progress, user_roles, user_streaks, user_xp_history |
@@ -127,15 +127,15 @@ Commit: `4bad210177b6cb6c70c206d8c8506065c7f7e5f9` · branch `main` · 2026-11-2
 ## Mexido nos ultimos 90 dias
 
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (60)
-- `inventario/estado/schema-declarado.json` (33)
-- `src/integrations/supabase/types.ts` (29)
+- `inventario/estado/schema-declarado.json` (34)
+- `src/integrations/supabase/types.ts` (28)
+- `inventario/ia/baseline.json` (23)
+- `inventario/ia/INDEX.md` (23)
+- `inventario/ia/manifest.json` (23)
+- `inventario/estado/rotas.json` (22)
 - `docs/agentes/regras-dominio.md` (20)
-- `inventario/estado/rotas.json` (20)
-- `inventario/ia/baseline.json` (19)
-- `inventario/ia/componentes.json` (19)
-- `inventario/ia/INDEX.md` (19)
-- `inventario/ia/manifest.json` (19)
-- `inventario/ia/grafo.json` (18)
+- `inventario/ia/componentes.json` (20)
+- `inventario/ia/grafo.json` (19)
 
 ## Scripts npm
 

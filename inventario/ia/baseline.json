@@ -2,20 +2,20 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "4bad210177b6cb6c70c206d8c8506065c7f7e5f9",
-  "branch": "main",
-  "data_commit": "2026-11-28T13:08:17-03:00",
+  "commit": "b565e93f2ee34974d58fac0eba5154a9f1b0d567",
+  "branch": "claude/fix-erro-real-do-push-261227-1621",
+  "data_commit": "2026-12-11T10:16:01-03:00",
   "ultimos_commits": [
-   "4bad210 fix: inventario semanal para de falhar por comparar quantidade do ledger (#133)",
-   "f5d1156 fix: reset de senha expirado e privilegios demais na tabela de pedidos (#132)",
-   "8e399e9 feat: guard que aponta objeto em producao sem migration (#131)",
-   "0b539f0 chore: registra no repo as 12 policies de admin que so existiam em producao (#130)",
-   "87d3270 chore: digest semanal diz por que nao enviou (#129)",
-   "f92587c feat: aluno recebe notificacao com o app fechado (Web Push real) (#128)",
-   "62928f4 fix: opcoes do quiz deixam de vazar pela view sem security_invoker (#127)",
-   "5fa0645 feat: botao de busca no cabecalho (#126)",
-   "f6a386d feat: avisa o admin quando chega feedback novo (#125)",
-   "0bf34a4 feat: grava o feedback do aluno e da triagem ao admin (#124)"
+   "b565e93 docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#142)",
+   "6787e88 fix(deps): cross-spawn 7.1.2 também no bun.lock (#141)",
+   "be9629b fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#140)",
+   "193d12f docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#139)",
+   "7f240a7 feat: login com Microsoft no mesmo fluxo do Google (INT-003) (#138)",
+   "66fcca1 fix: passo de PR do inventario nao derruba mais o run (#137)",
+   "99641d1 fix: link do reset de senha aponta para o app, nao para o dominio do Lovable (#136)",
+   "b82c00f chore(inventario): estado real regerado [auto] (#135)",
+   "aafb8a9 fix: inventario semanal nao quebra quando nao pode abrir PR (#134)",
+   "4bad210 fix: inventario semanal para de falhar por comparar quantidade do ledger (#133)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -24,86 +24,86 @@
    },
    {
     "arquivo": "inventario/estado/schema-declarado.json",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 29
+    "mudancas": 28
+   },
+   {
+    "arquivo": "inventario/ia/baseline.json",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "inventario/ia/INDEX.md",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "inventario/ia/manifest.json",
+    "mudancas": 23
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/regras-dominio.md",
     "mudancas": 20
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "inventario/ia/componentes.json",
     "mudancas": 20
    },
    {
-    "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "inventario/ia/componentes.json",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 19
-   },
-   {
-    "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 19
-   },
-   {
     "arquivo": "inventario/ia/grafo.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "inventario/ia/hooks.json",
-    "mudancas": 16
+    "mudancas": 18
    },
    {
     "arquivo": "src/lib/i18n.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Admin.tsx",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/Profile.tsx",
-    "mudancas": 11
+    "mudancas": 10
+   },
+   {
+    "arquivo": "docs/agentes/lovable-vercel.md",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/Catalog.tsx",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/App.tsx",
     "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/LessonPlayer.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/Leaderboard.tsx",
-    "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 6
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/LessonPlayer.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
    }
   ]
  },
  "contagens": {
   "arquivos": 688,
   "arquivos_de_codigo": 559,
-  "linhas_de_codigo": 79238,
+  "linhas_de_codigo": 79308,
   "componentes": 249,
   "hooks": 150,
   "paginas": 28,
@@ -309,6 +309,7 @@
   ],
   "usadas_no_codigo": [
    "APP_PUBLIC_URL",
+   "APP_URL",
    "CRON_SECRET",
    "LOVABLE_API_KEY",
    "PUSH_VAPID_SUBJECT",

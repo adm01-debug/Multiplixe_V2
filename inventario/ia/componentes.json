@@ -3307,7 +3307,7 @@
   {
    "arquivo": "src/pages/Auth.tsx",
    "exports": [],
-   "linhas": 195,
+   "linhas": 209,
    "hooks": [
     "useAuth",
     "useCallback",

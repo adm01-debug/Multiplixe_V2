@@ -1,6 +1,6 @@
 // Web Push (RFC 8291 aes128gcm + RFC 8292 VAPID) sem biblioteca externa: só crypto.subtle,
 // que o Deno e o Node moderno já têm. Com a chave VAPID trocada, as inscrições antigas
-// passam a falhar com 403 e são removidas pelo chamador.
+// passam a falhar com 403: o chamador só conta a falha, não remove.
 
 const utf8 = (v: string) => new TextEncoder().encode(v);
 

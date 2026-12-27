@@ -21,7 +21,10 @@ Deno.serve(async (req) => {
   if (erroSegredo) return resposta(500, { error: `push_chave_privada: ${erroSegredo.message}` });
   if (!chavePrivada) return resposta(500, { error: "vapid_private_key not configured" });
 
-  const { data: chavePublica } = await admin.rpc("push_vapid_public_key");
+  const { data: chavePublica, error: erroPublica } = await admin.rpc("push_vapid_public_key");
+  if (erroPublica) return resposta(500, { error: `push_vapid_public_key: ${erroPublica.message}` });
+  if (!chavePublica) return resposta(500, { error: "vapid_public_key not configured" });
+
   const assunto = Deno.env.get("PUSH_VAPID_SUBJECT") ?? "mailto:contato@promobrindes.com.br";
   const vapid = { assunto, privada: chavePrivada as string, publica: chavePublica as string };
 
@@ -43,12 +46,17 @@ Deno.serve(async (req) => {
       .select("id, endpoint, p256dh, auth")
       .eq("user_id", aviso.user_id);
 
+    // status 0 = falhou antes de sair daqui. O aviso só conta como enviado se algum aparelho foi
+    // chamado; senão fica na fila. Quem já recebeu não recebe de novo.
+    let saiu = false;
+
     for (const inscricao of inscricoes ?? []) {
       const resultado = await enviarPush(
         { endpoint: inscricao.endpoint, p256dh: inscricao.p256dh, auth: inscricao.auth },
         { title: aviso.title, body: aviso.message ?? "", url: aviso.action_url ?? "/dashboard" },
         vapid,
       );
+      if (resultado.status !== 0) saiu = true;
 
       if (resultado.ok) {
         enviadas += 1;
@@ -65,7 +73,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    if ((inscricoes ?? []).length > 0) {
+    if (saiu) {
       await admin.from("notifications").update({ pushed_at: new Date().toISOString() }).eq("id", aviso.id);
     }
   }

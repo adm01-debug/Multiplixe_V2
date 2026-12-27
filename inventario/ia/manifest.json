@@ -1,14 +1,14 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "gerado_em": "2026-12-27T20:09:32.918Z",
- "commit": "7d595ae769012b60535553e016467e5f1facbbf4",
+ "gerado_em": "2026-12-27T20:14:25.211Z",
+ "commit": "f9b585aea7d11053259514f8ba1f58aeab7acc47",
  "branch": "claude/chore-push-chave-do-cofre-261227-1645",
  "gerador": "scripts/ai-context/gerar.mjs",
  "node": "v24.19.0",
  "arquivos": {
-  "INDEX.md": "6065738575706f99",
-  "baseline.json": "7c70e79d29ad2b23",
+  "INDEX.md": "404aa3426119562b",
+  "baseline.json": "5e1b3558632386a4",
   "componentes.json": "04db02efa923c81e",
   "grafo.json": "a08ef6f0e5f34456",
   "hooks.json": "2a248691654c642b"
@@ -16,7 +16,7 @@
  "contagens": {
   "arquivos": 689,
   "arquivos_de_codigo": 559,
-  "linhas_de_codigo": 79308,
+  "linhas_de_codigo": 79316,
   "componentes": 249,
   "hooks": 150,
   "paginas": 28,

@@ -40,7 +40,7 @@ function LearningPathCourseItem({ pathCourse, index, isUnlocked, isCompleted, cu
           </div>
           <div className="relative h-16 w-28 shrink-0 overflow-hidden rounded-lg">
             {pathCourse.course.thumbnail_url ? (
-              <img src={pathCourse.course.thumbnail_url} alt={pathCourse.course.title} className="h-full w-full object-cover" />
+              <img src={pathCourse.course.thumbnail_url} alt={pathCourse.course.title} width={112} height={64} loading="lazy" decoding="async" className="h-full w-full object-cover" />
             ) : (
               <div className="flex h-full w-full items-center justify-center bg-muted"><BookOpen className="h-6 w-6 text-muted-foreground" /></div>
             )}

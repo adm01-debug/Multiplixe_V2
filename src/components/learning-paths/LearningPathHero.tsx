@@ -36,7 +36,7 @@ const LearningPathHero = ({
       <div className="flex flex-col gap-8 p-6 md:flex-row md:p-8">
         <div className="relative aspect-video w-full shrink-0 overflow-hidden rounded-xl md:w-80">
           {learningPath.thumbnail_url ? (
-            <img src={learningPath.thumbnail_url} alt={learningPath.title} className="h-full w-full object-cover" />
+            <img src={learningPath.thumbnail_url} alt={learningPath.title} width={640} height={360} className="h-full w-full object-cover" decoding="async" />
           ) : (
             <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-primary/30 to-primary/10">
               <Trophy className="h-20 w-20 text-primary/50" />

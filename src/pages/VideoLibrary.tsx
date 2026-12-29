@@ -103,7 +103,7 @@ const VideoLibrary = () => {
               <Card key={v.id} className="cursor-pointer overflow-hidden group hover:border-primary/50 transition-colors" onClick={() => handlePlay(v)}>
                 <div className="relative aspect-video bg-muted">
                   {v.thumbnail_url ? (
-                    <img src={v.thumbnail_url} alt={v.title} className="w-full h-full object-cover" loading="lazy" />
+                    <img src={v.thumbnail_url} alt={v.title} width={640} height={360} className="w-full h-full object-cover" loading="lazy" decoding="async" />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center"><Video className="h-12 w-12 text-muted-foreground" /></div>
                   )}

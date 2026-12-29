@@ -158,6 +158,8 @@ export const enviarPush = async (
     });
     return { ok: resposta.ok || resposta.status === 201, status: resposta.status };
   } catch (erro) {
+    // Só o tipo do erro: a mensagem pode trazer o endereço do aparelho.
+    console.error("push falhou antes de sair", erro instanceof Error ? erro.name : "erro");
     return { ok: false, status: 0 };
   }
 };

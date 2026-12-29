@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `f9b585aea7d11053259514f8ba1f58aeab7acc47` · branch `claude/chore-push-chave-do-cofre-261227-1645` · 2026-12-27T17:09:32-03:00
+Commit: `61359b65986cb0328657a3cea6e4145b43f89839` · branch `claude/fix-push-fila-so-com-aparelho-261227-1724` · 2026-12-27T17:14:28-03:00
 
 ## Como usar
 
@@ -22,7 +22,7 @@ Commit: `f9b585aea7d11053259514f8ba1f58aeab7acc47` · branch `claude/chore-push-
 | | |
 |---|---|
 | arquivos (codigo) | 689 (559) |
-| linhas de codigo | 79316 |
+| linhas de codigo | 79358 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 249 / 150 |
 | arquivos de teste | 104 |
@@ -79,7 +79,7 @@ Commit: `f9b585aea7d11053259514f8ba1f58aeab7acc47` · branch `claude/chore-push-
 | `export-user-data` | 64 | SUPABASE_ANON_KEY, SUPABASE_URL | 1 | certificates, notifications, profiles, user_achievements, user_course_progress |
 | `generate-certificate` | 211 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | user_course_progress, user_quiz_attempts |
 | `generate-sitemap` | 72 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
-| `send-push` | 82 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | notifications, push_subscriptions |
+| `send-push` | 122 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | notifications, push_subscriptions |
 | `send-security-alert` | 166 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | notifications, security_alerts, user_roles |
 | `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | webhook_deliveries |
 | `weekly-admin-digest` | 285 | RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | courses, profiles, user_course_progress, user_lesson_progress, user_roles, user_streaks, user_xp_history |
@@ -129,9 +129,9 @@ Commit: `f9b585aea7d11053259514f8ba1f58aeab7acc47` · branch `claude/chore-push-
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (60)
 - `inventario/estado/schema-declarado.json` (35)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/ia/baseline.json` (25)
-- `inventario/ia/INDEX.md` (25)
-- `inventario/ia/manifest.json` (25)
+- `inventario/ia/baseline.json` (26)
+- `inventario/ia/INDEX.md` (26)
+- `inventario/ia/manifest.json` (26)
 - `inventario/estado/rotas.json` (22)
 - `inventario/ia/componentes.json` (21)
 - `docs/agentes/regras-dominio.md` (20)

@@ -240,7 +240,8 @@
       "chamada_em": {
         "src": [],
         "migrations": [
-          "supabase/migrations/20261129171000_enviar_push_cron.sql"
+          "supabase/migrations/20261129171000_enviar_push_cron.sql",
+          "supabase/migrations/20261227163000_cron_so_chama_com_fila.sql"
         ],
         "outras_edges": []
       },
@@ -282,7 +283,8 @@
         "src": [],
         "migrations": [
           "supabase/migrations/20261126193000_edges_de_cron_exigem_segredo.sql",
-          "supabase/migrations/20261129090000_webhooks_eventos.sql"
+          "supabase/migrations/20261129090000_webhooks_eventos.sql",
+          "supabase/migrations/20261227163000_cron_so_chama_com_fila.sql"
         ],
         "outras_edges": []
       },

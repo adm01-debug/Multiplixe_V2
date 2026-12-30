@@ -183,3 +183,30 @@ depois da primeira palavra quando o texto vem de `$(cat arquivo)`. Prova: um arq
 "feat agendamento ..." virou `AAAfeatBBB`. Efeitos: `--title "$(cat f)"` chega com 1 palavra e
 `gh api -f title=` devolve 422. Solucao: usar o `gh` nativo do Windows no PowerShell e ler o texto com
 `[System.IO.File]::ReadAllText(...)`. `gh` nao tem `--title-file`, so `--body-file`.
+=== 2026-12-31 - REGISTRO DE PRs MERGEADAS E CORRECAO DO INVENTARIO ===
+PR #153 (feat INT-002): calendario de estudo.
+  - Novos: src/lib/calendarLinks.ts, src/components/course/StudyScheduler.tsx
+  - CourseDetail.tsx: +3 linhas (import + render)
+  - Merge: d165bda
+PR #154 (docs plano): marca INT-002 como concluido no PLANO_IMPLEMENTACAO_PENDENTES.md.
+  - Merge: 49fe47a
+PR #155 (fix SEO-003): rotas do sitemap + robots.txt + DOCUMENTACAO.md.
+  - supabase/functions/generate-sitemap/index.ts: STATIC_ROUTES reduzido a
+    ["/", "/auth", "/verificar-certificado"] (linha 8); "/trilhas/..." -> "/trilha/..." (linha 43)
+  - public/robots.txt linha 16: Sitemap aponta para o host da Vercel
+  - DOCUMENTACAO.md: secao "Sitemap dinamico" corrigida para /trilha/:slug
+  - Merge: 9178390
+PR #156 (chore inventario): SKIP_DIRS passa a ignorar "scripts".
+  - scripts/ai-context/gerar.mjs LINHA 30: 'scripts' adicionado ao SKIP_DIRS
+    (linha 29 e o AVISO, nao mexer)
+  - Efeito: fixtures scripts/ci/*.unit.mjs (useCoisa, useDados) deixam de inflar
+    as contagens de produto. hooks 150 -> 148.
+  - Inventario regenerado: 250 componentes, 148 hooks, 0 ciclos, 0 erros de secao.
+  - npm run inventario:check VERDE; npm run guards VERDE (99 testes, 96 pass, 0 fail, 3 skipped).
+  - Diff: 9 arquivos, +125 / -174.
+  - Merge: 35db34b3a2854a3efca11c644fcdc31e4cfeba27
+
+GOTCHA adicional: o script de guardas chama-se "guards" (npm run guards), NAO "guardas".
+GOTCHA adicional: git commit -F <arquivo> NAO faz stage automatico; usar git add -A antes.
+GOTCHA adicional: nunca passar JS com aspas/parenteses dentro de bash -c "..." no PowerShell
+  (ParserError). Escrever o script Node em arquivo e rodar por caminho.

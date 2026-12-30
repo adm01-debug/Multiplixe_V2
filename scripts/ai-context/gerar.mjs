@@ -27,7 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const FORMAT_VERSION = 1;
 const AVISO = 'GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.';
-const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', 'public', '.git', '.lovable', 'inventario']);
+const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', 'coverage', 'public', '.git', '.lovable', 'inventario', 'scripts']);
 const EXT_CODIGO = new Set(['.ts', '.tsx', '.js', '.jsx', '.mjs', '.cjs']);
 const EXT_RESOLVE = ['.ts', '.tsx', '.js', '.jsx', '.mjs', '.d.ts', '.json', '/index.ts', '/index.tsx', '/index.js'];
 const EH_TESTE = /(\.test\.|\.spec\.|__tests__|\/test\/)/;

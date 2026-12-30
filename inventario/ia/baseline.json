@@ -2,25 +2,25 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "ab17f6d9744cdf7cec6d99b398009670ad5ba7b3",
-  "branch": "claude/fix-cron-so-com-fila-261227-1621",
-  "data_commit": "2026-12-27T17:38:08-03:00",
+  "commit": "9178390cf743379c7bdb51d86cb6f0900029f656",
+  "branch": "claude/fix-inventario-skip-scripts-261231-1000",
+  "data_commit": "2026-12-30T16:41:18-03:00",
   "ultimos_commits": [
-   "ab17f6d fix(cron): push e webhook so sao chamados quando ha o que entregar",
-   "d42df8c fix(push): mostra o erro real quando a leitura da chave falha (#143)",
-   "b565e93 docs: instruções dos agentes apontam para a equipe Vercel promo-brindes-2027 (#142)",
-   "6787e88 fix(deps): cross-spawn 7.1.2 também no bun.lock (#141)",
-   "be9629b fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#140)",
-   "193d12f docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#139)",
-   "7f240a7 feat: login com Microsoft no mesmo fluxo do Google (INT-003) (#138)",
-   "66fcca1 fix: passo de PR do inventario nao derruba mais o run (#137)",
-   "99641d1 fix: link do reset de senha aponta para o app, nao para o dominio do Lovable (#136)",
-   "b82c00f chore(inventario): estado real regerado [auto] (#135)"
+   "9178390 fix: corrige rotas do sitemap, host do robots.txt e doc de trilha (#155)",
+   "49fe47a docs(plano): marca INT-002 como concluido e registra o merge da PR #153 (#154)",
+   "d165bda feat: agendamento de estudo com link do Google Agenda e .ics (INT-002) (#153)",
+   "b97133b docs(progresso): registra merge da guarda de saida da aula e o estado da PR #147 (#152)",
+   "66c9dfd feat(lesson): confirma saida da aula tambem pelo botao concluir curso (#151)",
+   "0ff0b05 docs(progresso): registra encerramento da auditoria de worktrees (#150)",
+   "d8f4629 fix(inventario): exige tamanho minimo no padrao de chave sb_secret (#149)",
+   "2f6470f fix(cls): dimensoes e lazy nas miniaturas para eliminar CLS (#148)",
+   "5a2bfed fix(cron): push e webhook so sao chamados quando ha o que entregar (#144)",
+   "d42df8c fix(push): mostra o erro real quando a leitura da chave falha (#143)"
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "PLANO_IMPLEMENTACAO_PENDENTES.md",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "arquivo": "inventario/estado/schema-declarado.json",
@@ -87,25 +87,25 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/App.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/LessonPlayer.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "progress.txt",
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/config.toml",
+    "arquivo": "src/App.tsx",
     "mudancas": 7
    }
   ]
  },
  "contagens": {
-  "arquivos": 689,
-  "arquivos_de_codigo": 559,
-  "linhas_de_codigo": 79308,
-  "componentes": 249,
-  "hooks": 150,
+  "arquivos": 675,
+  "arquivos_de_codigo": 547,
+  "linhas_de_codigo": 76948,
+  "componentes": 250,
+  "hooks": 148,
   "paginas": 28,
   "testes": 104,
   "edge_functions": 13,
@@ -131,15 +131,12 @@
   "package.json": 1,
   "postcss.config.js": 1,
   "progress.txt": 1,
-  "scripts/ai-context": 1,
-  "scripts/ci": 13,
-  "scripts/lib": 2,
   "src/App.tsx": 1,
-  "src/components": 273,
+  "src/components": 274,
   "src/hooks": 73,
   "src/index.css": 1,
   "src/integrations": 3,
-  "src/lib": 38,
+  "src/lib": 39,
   "src/main.tsx": 1,
   "src/pages": 28,
   "src/test": 104,
@@ -188,10 +185,6 @@
   {
    "arquivo": "src/components/gamification/DailyChallenges.tsx",
    "linhas": 483
-  },
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 470
   },
   {
    "arquivo": "src/test/adminAchievements.test.tsx",
@@ -250,6 +243,10 @@
    "linhas": 354
   },
   {
+   "arquivo": "src/pages/LessonPlayer.tsx",
+   "linhas": 353
+  },
+  {
    "arquivo": "src/components/onboarding/OnboardingTutorial.tsx",
    "linhas": 344
   },
@@ -259,11 +256,11 @@
   }
  ],
  "qualidade": {
-  "any": 2,
-  "console_log": 14,
-  "ts_ignore": 1,
-  "eslint_disable": 2,
-  "todos": 5,
+  "any": 0,
+  "console_log": 0,
+  "ts_ignore": 0,
+  "eslint_disable": 0,
+  "todos": 0,
   "arquivos_acima_500_linhas": [
    "src/components/admin/AdminAchievementsTab.tsx",
    "src/components/admin/AdminWebhooksTab.tsx",
@@ -274,33 +271,7 @@
    "src/pages/Mentorship.tsx"
   ]
  },
- "todos": [
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 11,
-   "texto": "*   baseline.json     numeros do repo, qualidade (any/console.log/@ts-ignore/TODO), git, alertas"
-  },
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 103,
-   "texto": "todo: /\\b(TODO|FIXME|HACK|XXX)\\b/g,"
-  },
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 367,
-   "texto": "'| numeros do repo, divida, TODO, git | `inventario/ia/baseline.json` |', '');"
-  },
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linha": 380,
-   "texto": "+ `\\`eslint-disable\\`: ${q.eslint_disable} · TODO/FIXME: ${q.todos} · arquivos > 500 linhas: ${q.arquivos_acima_500_linhas?.length ?? 0}`, '"
-  },
-  {
-   "arquivo": "scripts/ci/ai-context.unit.mjs",
-   "linha": 34,
-   "texto": "// TODO: paginar"
-  }
- ],
+ "todos": [],
  "env": {
   "declaradas_no_env": [
    "VITE_SUPABASE_PROJECT_ID",
@@ -317,13 +288,11 @@
    "SUPABASE_ANON_KEY",
    "SUPABASE_SERVICE_ROLE_KEY",
    "SUPABASE_URL",
-   "VITE_ALGO",
    "VITE_SITE_URL",
    "VITE_SUPABASE_PUBLISHABLE_KEY",
    "VITE_SUPABASE_URL"
   ],
   "usadas_mas_nao_declaradas": [
-   "VITE_ALGO",
    "VITE_SITE_URL"
   ]
  },
@@ -342,7 +311,7 @@
  "alertas": {
   "componentes_orfaos": 25,
   "componentes_com_nome_duplicado": 3,
-  "hooks_sem_uso": 23,
+  "hooks_sem_uso": 21,
   "ciclos_de_import": 0,
   "problemas_de_rota": 0,
   "edges_sem_chamador": 3,

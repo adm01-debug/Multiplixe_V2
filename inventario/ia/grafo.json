@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "nos": 559,
- "arestas": 1583,
+ "nos": 547,
+ "arestas": 1585,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 146
+   "importado_por": 147
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -90,7 +90,7 @@
   },
   {
    "arquivo": "src/components/ui/alert-dialog.tsx",
-   "importado_por": 11
+   "importado_por": 12
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -133,17 +133,6 @@
  "orfaos": [
   "eslint.config.js",
   "postcss.config.js",
-  "scripts/ai-context/gerar.mjs",
-  "scripts/ci/a11y-input-labels.unit.mjs",
-  "scripts/ci/ai-context.unit.mjs",
-  "scripts/ci/check-claude-md-integrity.mjs",
-  "scripts/ci/comparar-banco.unit.mjs",
-  "scripts/ci/edge-funcoes-proibidas.unit.mjs",
-  "scripts/ci/inventario-banco.unit.mjs",
-  "scripts/ci/inventario-mudou.unit.mjs",
-  "scripts/ci/inventario-rotas.unit.mjs",
-  "scripts/ci/inventario-schema.unit.mjs",
-  "scripts/ci/supabase-usage-guard.unit.mjs",
   "src/components/command/SearchResultGroup.tsx",
   "src/components/course/CourseProgress3D.tsx",
   "src/components/dialogs/ConfirmExitDialog.tsx",
@@ -204,25 +193,6 @@
  "arestas_por_arquivo": {
   "eslint.config.js": [],
   "postcss.config.js": [],
-  "scripts/ai-context/gerar.mjs": [],
-  "scripts/ci/a11y-input-labels.unit.mjs": [],
-  "scripts/ci/ai-context.unit.mjs": [],
-  "scripts/ci/check-claude-md-integrity.mjs": [],
-  "scripts/ci/comparar-banco.unit.mjs": [],
-  "scripts/ci/edge-funcoes-proibidas.unit.mjs": [],
-  "scripts/ci/inventario-banco.unit.mjs": [],
-  "scripts/ci/inventario-mudou.unit.mjs": [],
-  "scripts/ci/inventario-rotas.unit.mjs": [],
-  "scripts/ci/inventario-schema.unit.mjs": [
-   "scripts/lib/migrations-supabase.mjs",
-   "scripts/lib/types-supabase.mjs"
-  ],
-  "scripts/ci/supabase-usage-guard.mjs": [],
-  "scripts/ci/supabase-usage-guard.unit.mjs": [
-   "scripts/ci/supabase-usage-guard.mjs"
-  ],
-  "scripts/lib/migrations-supabase.mjs": [],
-  "scripts/lib/types-supabase.mjs": [],
   "src/App.tsx": [
    "src/components/ErrorBoundary.tsx",
    "src/components/PageLoader.tsx",
@@ -929,6 +899,10 @@
   ],
   "src/components/course/CourseProgress3D.tsx": [
    "src/lib/utils.ts"
+  ],
+  "src/components/course/StudyScheduler.tsx": [
+   "src/components/ui/button.tsx",
+   "src/lib/calendarLinks.ts"
   ],
   "src/components/dashboard/ContinueLearningWidget.tsx": [
    "src/components/PrefetchLink.tsx",
@@ -1956,6 +1930,7 @@
   ],
   "src/lib/achievementSeason.ts": [],
   "src/lib/backupCodes.ts": [],
+  "src/lib/calendarLinks.ts": [],
   "src/lib/certificatePdf.ts": [],
   "src/lib/chapters.ts": [],
   "src/lib/constants.ts": [],
@@ -2074,6 +2049,7 @@
   "src/pages/CourseDetail.tsx": [
    "src/components/course/CourseDetailHero.tsx",
    "src/components/course/CourseDetailSidebar.tsx",
+   "src/components/course/StudyScheduler.tsx",
    "src/components/discussions/CourseDiscussions.tsx",
    "src/components/player/LessonList.tsx",
    "src/components/quiz/CourseQuizModal.tsx",
@@ -2209,12 +2185,14 @@
    "src/components/player/VideoPlayer.tsx",
    "src/components/quiz/CourseQuizModal.tsx",
    "src/components/quiz/QuizCard.tsx",
+   "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/skeleton.tsx",
    "src/hooks/useAchievements.ts",
    "src/hooks/useAuth.tsx",
    "src/hooks/useCertificates.ts",
    "src/hooks/useConfetti.ts",
+   "src/hooks/useConfirmExit.ts",
    "src/hooks/useGestosMobile.ts",
    "src/hooks/usePlatformSettings.ts",
    "src/hooks/usePomodoro.ts",

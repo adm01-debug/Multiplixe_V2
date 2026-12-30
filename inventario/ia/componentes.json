@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "total": 249,
+ "total": 250,
  "orfaos": [
   "src/components/command/SearchResultGroup.tsx",
   "src/components/course/CourseProgress3D.tsx",
@@ -1143,6 +1143,19 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/course/StudyScheduler.tsx",
+   "exports": [],
+   "linhas": 165,
+   "hooks": [
+    "useMemo",
+    "useState"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/dashboard/ContinueLearningWidget.tsx",
@@ -2749,7 +2762,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "orfao": false
   },
   {
@@ -3350,7 +3363,7 @@
   {
    "arquivo": "src/pages/CourseDetail.tsx",
    "exports": [],
-   "linhas": 188,
+   "linhas": 191,
    "hooks": [
     "useAuth",
     "useEffect",
@@ -3499,13 +3512,14 @@
   {
    "arquivo": "src/pages/LessonPlayer.tsx",
    "exports": [],
-   "linhas": 326,
+   "linhas": 353,
    "hooks": [
     "useAchievements",
     "useAuth",
     "useCallback",
     "useCertificates",
     "useConfetti",
+    "useConfirmExit",
     "useEffect",
     "useMemo",
     "useNavigate",

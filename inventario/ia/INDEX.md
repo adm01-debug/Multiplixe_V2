@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so-com-fila-261227-1621` · 2026-12-27T17:38:08-03:00
+Commit: `9178390cf743379c7bdb51d86cb6f0900029f656` · branch `claude/fix-inventario-skip-scripts-261231-1000` · 2026-12-30T16:41:18-03:00
 
 ## Como usar
 
@@ -21,17 +21,17 @@ Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so
 
 | | |
 |---|---|
-| arquivos (codigo) | 689 (559) |
-| linhas de codigo | 79308 |
+| arquivos (codigo) | 675 (547) |
+| linhas de codigo | 76948 |
 | paginas / rotas | 28 / 28 |
-| componentes / hooks | 249 / 150 |
+| componentes / hooks | 250 / 148 |
 | arquivos de teste | 104 |
 | edge functions | 13 |
 | tabelas / migrations | 77 / 101 |
 
 ## Divida medida
 
-`: any`: 2 · `console.log`: 14 · `@ts-ignore`: 1 · `eslint-disable`: 2 · TODO/FIXME: 5 · arquivos > 500 linhas: 7
+`: any`: 0 · `console.log`: 0 · `@ts-ignore`: 0 · `eslint-disable`: 0 · TODO/FIXME: 0 · arquivos > 500 linhas: 7
 
 ## Rotas
 
@@ -78,7 +78,7 @@ Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so
 | `detect-new-device` | 287 | RESEND_API_KEY, SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 1 | known_devices, security_alerts |
 | `export-user-data` | 64 | SUPABASE_ANON_KEY, SUPABASE_URL | 1 | certificates, notifications, profiles, user_achievements, user_course_progress |
 | `generate-certificate` | 211 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | user_course_progress, user_quiz_attempts |
-| `generate-sitemap` | 72 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
+| `generate-sitemap` | 62 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
 | `send-push` | 74 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | notifications, push_subscriptions |
 | `send-security-alert` | 166 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | notifications, security_alerts, user_roles |
 | `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | webhook_deliveries |
@@ -113,7 +113,7 @@ Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so
 
 ## Hubs (mais importados)
 
-- `src/components/ui/button.tsx` (146)
+- `src/components/ui/button.tsx` (147)
 - `src/integrations/supabase/client.ts` (116)
 - `src/hooks/useAuth.tsx` (77)
 - `src/components/ui/card.tsx` (73)
@@ -126,7 +126,7 @@ Commit: `ab17f6d9744cdf7cec6d99b398009670ad5ba7b3` · branch `claude/fix-cron-so
 
 ## Mexido nos ultimos 90 dias
 
-- `PLANO_IMPLEMENTACAO_PENDENTES.md` (60)
+- `PLANO_IMPLEMENTACAO_PENDENTES.md` (61)
 - `inventario/estado/schema-declarado.json` (35)
 - `src/integrations/supabase/types.ts` (28)
 - `inventario/ia/baseline.json` (25)

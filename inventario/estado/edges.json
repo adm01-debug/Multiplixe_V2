@@ -200,7 +200,7 @@
       "sem_chamador": false
     },
     "generate-sitemap": {
-      "linhas": 72,
+      "linhas": 62,
       "segredos_lidos": [
         "APP_PUBLIC_URL",
         "SUPABASE_ANON_KEY",

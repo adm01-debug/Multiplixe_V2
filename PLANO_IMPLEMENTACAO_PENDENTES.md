@@ -1977,7 +1977,7 @@ O video nao tinha picture-in-picture: nenhum lugar do codigo chamava a API.
 
 ---
 
-#### INT-002: Integração com Google Calendar
+#### INT-002: Integração com Google Calendar ✅ CONCLUÍDO (falta só o app OAuth do dono)
 **Prioridade:** 🟢 Baixa  
 **Esforço:** 6h  
 **Descrição:** Não há integração com calendário.
@@ -1989,6 +1989,15 @@ O video nao tinha picture-in-picture: nenhum lugar do codigo chamava a API.
 3. Lembrete antes do prazo de curso
 4. Bloquear horário para estudar
 ```
+
+**Status:** entregue na PR #153 (merge `d165bda`), com 2 e 4 funcionando sem OAuth.
+- `src/lib/calendarLinks.ts` — `linkGoogleAgenda()` (URL de template do Google Agenda), `gerarIcs()` (VCALENDAR/VEVENT RFC 5545, CRLF, escape), `baixarIcs()`, `sugestaoDeHorario()` (amanhã 09:00), `paraValorLocal()`.
+- `src/components/course/StudyScheduler.tsx` — cartão de agendamento com data/hora; botões "Adicionar ao Google Agenda", "Baixar .ics" (Outlook/Apple) e "Bloquear horário" (evento "Ocupado — estudando …"); campo de lembrete de prazo (7 dias a partir da criação do curso).
+- `src/pages/CourseDetail.tsx` — cartão renderizado entre o hero do curso e o player (+3 linhas).
+
+**Pendência real:** o item 1 (OAuth com Google) depende do app OAuth que só o dono pode criar no Google Cloud Console — mesmo bloqueio do INT-003 (linha 56). A decisão de entregar por link de template + `.ics` evita criar funcionalidade dependente de Bitrix24 ou de credencial inexistente: o aluno já adiciona o evento ao calendário dele hoje. Quando o app OAuth existir, o mesmo `calendarLinks.ts` passa a alimentar a API do Calendar para criar o evento direto na agenda do aluno.
+- Typecheck sem erros nos arquivos novos e CI verde na PR #153.
+- O botão "Lembrete do prazo" não aparece enquanto `courses` não tiver `created_at` (hoje o tipo `Course` não expõe a coluna); o cálculo de +7 dias já está pronto.
 
 ---
 

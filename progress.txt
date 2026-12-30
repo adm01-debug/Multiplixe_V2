@@ -144,3 +144,42 @@ CI da #147 conferida em 2026-12-30: "Inventario..." pass, "TypeScript sem erros"
 A chave publica que a migration grava no cofre e a MESMA que hoje esta hardcoded em
 `20261129170000_web_push.sql`, entao as inscricoes existentes continuam validas — nao ha migracao de
 dados a fazer, so a troca da origem da leitura.
+
+================================================================================
+2026-12-31 - INT-002 (Google Calendar) ENTREGUE - PR #153 mergeada
+================================================================================
+`main` passou de b97133b para d165bda (squash da #153, 3 arquivos, +248 linhas).
+
+O que entrou:
+- `src/lib/calendarLinks.ts` (novo): `linkGoogleAgenda()` monta a URL de template
+  `calendar.google.com/calendar/render?action=TEMPLATE`, `gerarIcs()` monta VCALENDAR/VEVENT
+  (CRLF + escape RFC 5545), `baixarIcs()` usa Blob + `URL.createObjectURL`, `sugestaoDeHorario()`
+  sugere amanha 09:00 e `paraValorLocal()` formata para `datetime-local`. Sem React, sem rede.
+- `src/components/course/StudyScheduler.tsx` (novo, 164 linhas): cartao de agendamento de estudo
+  com data/hora, "Adicionar ao Google Agenda", "Baixar .ics" (Outlook/Apple) e "Bloquear horario"
+  (evento "Ocupado - estudando ..."), mais o lembrete de prazo (+7 dias a partir da criacao do curso).
+- `src/pages/CourseDetail.tsx` (+3 linhas): cartao entre o hero do curso e o player, dentro de
+  `lg:col-span-2`.
+
+Decisao registrada: entregar SEM OAuth do Google (link de template + .ics). O item "OAuth com Google"
+do plano depende do app OAuth que so o dono cria no Google Cloud Console - mesmo bloqueio do INT-003.
+Assim o aluno ja adiciona o evento hoje, sem depender de credencial que nao existe e sem nada do Bitrix24.
+
+Verificado:
+- CI da #153: "Inventario..." pass, "TypeScript sem erros" pass, "Supabase Preview" skipping,
+  "Devin Review" skip (trial expirado - nao e revisao real).
+- `git diff --stat b97133b d165bda` = os 3 arquivos esperados; nada mais.
+- Worktree `_worktrees/Multiplixe_V2/google-calendar` removido, `git worktree prune` feito,
+  branch local e remota `claude/feat-google-calendar-261231-0900` apagadas.
+
+Nao verificado: comportamento em browser (Vercel pausado por contencao de gastos - nao ha preview
+para abrir). O botao "Lembrete do prazo" nao renderiza enquanto o tipo `Course` nao expuser
+`created_at`; o calculo de +7 dias ja esta pronto no componente.
+
+`PLANO_IMPLEMENTACAO_PENDENTES.md`: INT-002 marcado como CONCLUIDO com a pendencia do app OAuth do dono.
+
+GOTCHA do ambiente (custou varias tentativas): `wsl -d Ubuntu-24.04 -- bash -lc "..."` perde tudo
+depois da primeira palavra quando o texto vem de `$(cat arquivo)`. Prova: um arquivo com
+"feat agendamento ..." virou `AAAfeatBBB`. Efeitos: `--title "$(cat f)"` chega com 1 palavra e
+`gh api -f title=` devolve 422. Solucao: usar o `gh` nativo do Windows no PowerShell e ler o texto com
+`[System.IO.File]::ReadAllText(...)`. `gh` nao tem `--title-file`, so `--body-file`.

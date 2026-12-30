@@ -54,3 +54,26 @@ Achados nao corrigidos (nao foram o pedido desta sessao, proximas sessoes podem 
 - sb_secret_ regex em gerar-banco.mjs deveria ter threshold {8,} para alinhar com o teste
 - gerar-banco.mjs nao tem retry/backoff em 429 da Management API
 - gerar-rotas.mjs nao captura React.lazy() (apenas lazy() direto)
+
+## 2026-12-30 (esta sessao) — fechamento dos 3 achados de 2026-11-09
+
+Tres achados deixados em aberto em 2026-11-09 foram revalidados contra a main atual:
+
+1. `sb_secret_` sem threshold — CORRIGIDO nesta sessao. `scripts/inventario/gerar-banco.mjs:52`
+   agora usa `sb_secret_[A-Za-z0-9_-]{8,}`, alinhado ao padrao canonico de
+   `scripts/ci/ai-context.unit.mjs:196-203` (so o VALOR conta, o nome da env var nao casa).
+   `scripts/ci/inventario-banco.unit.mjs:231-238` ganhou o literal positivo
+   `sb_secret_xyz12345` e dois negativos (`sb_secret_` e `sb_secret_abc`) que provam o corte.
+2. Retry em 429 da Management API — JA RESOLVIDO na main: `gerar-banco.mjs:228-254` tem
+   `esperaDoRetry` + `chamarApi` com backoff. Nada a fazer.
+3. `React.lazy()` nao capturado em gerar-rotas.mjs — JA RESOLVIDO na main:
+   `scripts/inventario/gerar-rotas.mjs:171` aceita `(?:React\.)?lazy\w*`.
+
+Correcao de referencia: `scripts/ai-context/gerar-banco.mjs` nao foi extinto — mudou para
+`scripts/inventario/gerar-banco.mjs` e esta ativo.
+
+O achado de 2026-11-09 sobre `/aula` no prefetch tambem esta resolvido: `src/lib/routePrefetch.ts:27-35`
+casa `/curso/:slug/aula/:lessonId` e `:21` usa a chave correta.
+
+Validacao: `node --test scripts/ci/inventario-banco.unit.mjs` 20/20; `npm run guards` 96 pass /
+0 fail / 3 skipped; `npx tsc --noEmit -p tsconfig.app.json` sem erro nos arquivos tocados.

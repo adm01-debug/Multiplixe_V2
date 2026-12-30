@@ -49,7 +49,7 @@ export const LIMIARES = {
 };
 
 /** Algo com cara de credencial no texto? */
-export const PARECE_CREDENCIAL = /Bearer\s+[A-Za-z0-9._-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]+\.|sb_secret_/;
+export const PARECE_CREDENCIAL = /Bearer\s+[A-Za-z0-9._-]{20,}|eyJ[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]+\.|sb_secret_[A-Za-z0-9_-]{8,}/;
 
 /** Extrai o objeto do inventario da Management API, do SQL Editor, do MCP ou do objeto direto. */
 export function extrairInventario(bruto) {

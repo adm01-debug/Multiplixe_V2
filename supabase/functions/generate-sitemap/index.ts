@@ -7,15 +7,7 @@ const corsHeaders = {
 
 const STATIC_ROUTES = [
   "/",
-  "/auth",
-  "/catalogo",
-  "/trilhas",
-  "/ranking",
-  "/playbooks",
-  "/biblioteca-videos",
-  "/onboarding",
-  "/avaliacoes",
-];
+const STATIC_ROUTES = ["/", "/auth", "/verificar-certificado"];
 
 const SITE_URL = (Deno.env.get("APP_PUBLIC_URL") || "https://multiplixe-v2.vercel.app").replace(/\/+$/, "");
 

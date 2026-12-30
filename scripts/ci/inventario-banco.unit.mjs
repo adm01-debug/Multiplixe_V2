@@ -231,7 +231,9 @@ test('chamarApi desiste depois de RETRY.tentativas e nao vaza o corpo do erro', 
 test('PARECE_CREDENCIAL pega Bearer, JWT e sb_secret_', () => {
   assert.match('Authorization: Bearer sbp_0123456789abcdefghijklmno', PARECE_CREDENCIAL);
   assert.match('eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.abc.def', PARECE_CREDENCIAL);
-  assert.match('sb_secret_xyz', PARECE_CREDENCIAL);
+  assert.match('sb_secret_xyz12345', PARECE_CREDENCIAL);
+  assert.doesNotMatch('sb_secret_', PARECE_CREDENCIAL, 'o prefixo sozinho nao e segredo');
+  assert.doesNotMatch('sb_secret_abc', PARECE_CREDENCIAL, 'valor curto demais nao e segredo');
   assert.doesNotMatch('{"tabelas":[{"nome":"cursos"}]}', PARECE_CREDENCIAL);
 });
 

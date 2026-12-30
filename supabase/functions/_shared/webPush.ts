@@ -1,6 +1,6 @@
 // Web Push (RFC 8291 aes128gcm + RFC 8292 VAPID) sem biblioteca externa: só crypto.subtle,
 // que o Deno e o Node moderno já têm. Com a chave VAPID trocada, as inscrições antigas
-// passam a falhar com 403 e são removidas pelo chamador.
+// passam a falhar com 403: o chamador só conta a falha, não remove.
 
 const utf8 = (v: string) => new TextEncoder().encode(v);
 
@@ -158,6 +158,8 @@ export const enviarPush = async (
     });
     return { ok: resposta.ok || resposta.status === 201, status: resposta.status };
   } catch (erro) {
+    // Só o tipo do erro: a mensagem pode trazer o endereço do aparelho.
+    console.error("push falhou antes de sair", erro instanceof Error ? erro.name : "erro");
     return { ok: false, status: 0 };
   }
 };

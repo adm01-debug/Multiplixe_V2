@@ -1,13 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "total": 150,
+ "total": 148,
  "sem_uso": [
   "useAuditLog",
-  "useCoisa",
   "useCourseDetail",
   "useCourseNotes",
-  "useDados",
   "useDebouncedCallback",
   "useFuzzySearchWithScore",
   "useLeaderboardCached",
@@ -40,10 +38,8 @@
   "useAvatarUpload",
   "useCategories",
   "useCategoryLeaderboard",
-  "useCoisa",
   "useCourseDetail",
   "useCourses",
-  "useDados",
   "useDailyChallenges",
   "useDebouncedCallback",
   "useDebouncedValue",
@@ -490,23 +486,6 @@
    ],
    "coberto_por_teste": true
   },
-  "useCoisa": {
-   "arquivo": "scripts/ci/inventario-rotas.unit.mjs",
-   "linhas": 212,
-   "tabelas": [
-    "direta",
-    "tabela_a",
-    "tabela_b"
-   ],
-   "rpcs": [
-    "minha_rpc"
-   ],
-   "edges": [
-    "edge-x"
-   ],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useConfetti": {
    "arquivo": "src/hooks/useConfetti.ts",
    "linhas": 149,
@@ -530,7 +509,8 @@
    "rpcs": [],
    "edges": [],
    "usado_por": [
-    "src/components/quiz/QuizPlayer.tsx"
+    "src/components/quiz/QuizPlayer.tsx",
+    "src/pages/LessonPlayer.tsx"
    ],
    "coberto_por_teste": true
   },
@@ -588,21 +568,6 @@
     "src/pages/Catalog.tsx",
     "src/pages/Dashboard.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "useDados": {
-   "arquivo": "scripts/ci/ai-context.unit.mjs",
-   "linhas": 203,
-   "tabelas": [
-    "cursos"
-   ],
-   "rpcs": [
-    "has_role"
-   ],
-   "edges": [
-    "minha-edge"
-   ],
-   "usado_por": [],
    "coberto_por_teste": false
   },
   "useDailyChallenges": {

@@ -5,8 +5,6 @@ const corsHeaders = {
   "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type",
 };
 
-const STATIC_ROUTES = [
-  "/",
 const STATIC_ROUTES = ["/", "/auth", "/verificar-certificado"];
 
 const SITE_URL = (Deno.env.get("APP_PUBLIC_URL") || "https://multiplixe-v2.vercel.app").replace(/\/+$/, "");
@@ -42,7 +40,7 @@ Deno.serve(async (req) => {
       urls.push(`<url><loc>${SITE_URL}/curso/${c.slug}</loc><lastmod>${c.updated_at}</lastmod><changefreq>monthly</changefreq></url>`);
     }
     for (const lp of paths ?? []) {
-      urls.push(`<url><loc>${SITE_URL}/trilhas/${lp.slug}</loc><lastmod>${lp.updated_at}</lastmod><changefreq>monthly</changefreq></url>`);
+      urls.push(`<url><loc>${SITE_URL}/trilha/${lp.slug}</loc><lastmod>${lp.updated_at}</lastmod><changefreq>monthly</changefreq></url>`);
     }
     for (const v of videos ?? []) {
       urls.push(`<url><loc>${SITE_URL}/biblioteca-videos#${v.id}</loc><lastmod>${v.updated_at}</lastmod><changefreq>monthly</changefreq></url>`);

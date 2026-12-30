@@ -107,3 +107,40 @@ Remocoes executadas, todas depois da prova:
 Estado depois: `git worktree list` mostra so o clone oficial; branches remotas = `main` (`d8f4629`) e
 `claude/chore-push-chave-do-cofre-copia-261229-1200` (PR #147, ABERTA porque traz migration, regra 8).
 Nenhum arquivo do repositorio mudou nesta auditoria - so estado local de git e um comentario no GitHub.
+
+## 2026-12-30 13:45 — UI-011 estendido (guarda de saida em LessonPlayer) — PR #151 mergeada
+
+Trabalho retomado de outro agente no `PLANO_MELHORIAS.md`: o item UI-011 pedia confirmacao antes de
+sair da aula. Ja existia o hook `useConfirmExit`, mas a tela de aula (`src/pages/LessonPlayer.tsx`) era
+o unico ponto que o usava pela metade — o botao de sair nao pedia confirmacao e, pior, o botao de
+"Concluir curso" saia da tela do mesmo jeito, entao o aluno perdia o progresso do video sem aviso.
+
+Feito (commit `f880276`, +29 / -2):
+- botao de sair da aula e botao de concluir curso passam pelo `useConfirmExit`;
+- `npx tsc --noEmit -p tsconfig.app.json` = 6 erros, todos herdados (`pushSubscription.ts` x4,
+  `Auth.tsx`, `VerifyCertificate.tsx`), os mesmos 6 no clone oficial — zero erro novo.
+
+PR #151 mergeada por squash em `66c9dfd`; branch local e worktree `confirmacao-saida-aula` removidas.
+CI: "Inventario, uso do Supabase e instrucoes de agente" e "TypeScript sem erros" verdes.
+
+### Estado das branches e PRs depois deste trabalho
+- `main` = `66c9dfd`.
+- Unica branch remota fora de `main`: `claude/chore-push-chave-do-cofre-copia-261229-1200` (PR #147).
+- Nenhuma outra PR aberta no repositorio.
+
+### PR #147 — fica ABERTA de proposito (regra 8: migration)
+Ela nao perdeu validade com o merge da #151 — na verdade e o oposto: e o que impede os avisos de
+travarem e a chave de push de ficar escrita no SQL. Contem:
+- `supabase/migrations/20261227170000_push_chave_publica_do_cofre.sql` (nova migration — DDL em
+  producao, por isso nao e mergeada por agente);
+- `supabase/functions/send-push/index.ts`: fila passa a ser lida so de quem tem aparelho inscrito
+  (hoje um usuario sem aparelho ocupa uma das 50 vagas do lote e trava o aviso dos outros);
+- `supabase/functions/_shared/webPush.ts`: log so do tipo de erro, sem o endpoint do aparelho.
+
+CI da #147 conferida em 2026-12-30: "Inventario..." pass, "TypeScript sem erros" pass,
+"Supabase Preview" skipping, "Devin Review" = skip (trial expirado, nao e revisao real).
+`mergeable: MERGEABLE`, `mergeStateStatus: CLEAN`.
+
+A chave publica que a migration grava no cofre e a MESMA que hoje esta hardcoded em
+`20261129170000_web_push.sql`, entao as inscricoes existentes continuam validas — nao ha migracao de
+dados a fazer, so a troca da origem da leitura.

@@ -77,3 +77,33 @@ casa `/curso/:slug/aula/:lessonId` e `:21` usa a chave correta.
 
 Validacao: `node --test scripts/ci/inventario-banco.unit.mjs` 20/20; `npm run guards` 96 pass /
 0 fail / 3 skipped; `npx tsc --noEmit -p tsconfig.app.json` sem erro nos arquivos tocados.
+
+
+2026-12-30 (esta sessao) - auditoria de worktrees ENCERRADA
+
+`git worktree list` no clone oficial mostrava 3 worktrees de sessoes anteriores, cada uma numa
+branch `claude/...` cuja branch remota ja nao existia. As tres foram provadas antes de qualquer remocao:
+
+A. `cron-com-fila` @ `e5eb987` - `git show origin/main:supabase/migrations/20261227163000_cron_so_chama_com_fila.sql`
+   existe e o `diff` contra o arquivo da worktree da zero linhas -> redundante byte a byte.
+B. `fila-de-avisos` @ `a366aea` - a branch da PR #147 foi reescrita por squash para o commit unico
+   `8c11976`, entao ancestralidade nao valia. Prova por conteudo:
+   `git diff a366aea <branch PR #147> -- supabase/functions/send-push/index.ts | wc -l` = 0, idem
+   `supabase/functions/_shared/webPush.ts` = 0; SHA-256 identico nos dois arquivos; marcadores
+   `USUARIOS_POR_CONSULTA`=3, `porUsuario`=5, `push recusado`=1, `encontrados`=3 todos presentes.
+C. `push-do-cofre` @ `61359b6` - `git log origin/main..HEAD` mostra so `61359b6` e `f9b585a`, ambos
+   ancestrais de `a366aea` -> C esta contido em B.
+
+O commit `a366aea` nunca esteve em risco: ja existia a tag `arquivo/2026-12-29/fix-push-fila-so-com-aparelho-261227-1724`
+apontando para ele. Criei uma segunda tag (`arquivo/2026-12-30/push-fila-so-com-aparelho`) e publiquei
+a prova completa em https://github.com/adm01-debug/Multiplixe_V2/pull/147#issuecomment-8221223232
+
+Remocoes executadas, todas depois da prova:
+- worktrees: `cron-com-fila`, `fila-de-avisos`, `push-do-cofre`;
+- branches locais: `claude/chore-push-chave-do-cofre-261227-1645`, `claude/fix-cron-so-com-fila-261227-1621`,
+  `claude/fix-push-fila-so-com-aparelho-261227-1724`, `claude/fix-cls-imagens-dimensoes-261229-1400`,
+  `claude/fix-parece-credencial-261230-1330`.
+
+Estado depois: `git worktree list` mostra so o clone oficial; branches remotas = `main` (`d8f4629`) e
+`claude/chore-push-chave-do-cofre-copia-261229-1200` (PR #147, ABERTA porque traz migration, regra 8).
+Nenhum arquivo do repositorio mudou nesta auditoria - so estado local de git e um comentario no GitHub.

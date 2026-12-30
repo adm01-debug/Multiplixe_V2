@@ -533,7 +533,7 @@ Consulte o arquivo `PLANO_MELHORIAS.md` para a lista completa de melhorias plane
 - `generate-sitemap` agora inclui:
   - rotas estáticas públicas
   - cursos publicados (`/curso/:slug`)
-  - trilhas publicadas (`/trilhas/:slug`)
+  - trilhas publicadas (`/trilha/:slug`)
   - vídeos publicados (`/biblioteca-videos`)
   - playbooks publicados (`/playbook/:slug`)
 

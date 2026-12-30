@@ -30,6 +30,17 @@ import { TranscriptPanel } from "@/components/player/TranscriptPanel";
 import { parseChapters } from "@/lib/chapters";
 import { useSwipeHorizontal } from "@/hooks/useGestosMobile";
 import { useT } from "@/lib/i18n";
+import { useConfirmExit } from "@/hooks/useConfirmExit";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { toast } from "sonner";
 import { Sparkles, ChevronLeft, ChevronRight, BookOpen, Loader2, CheckCircle, Trophy, Play } from "lucide-react";
 import type { AulaComConteudo, CursoMinimo } from '@/types';
@@ -228,7 +239,7 @@ const LessonPlayer = () => {
   };
 
   const handleComplete = async () => { if (!currentLesson) return; const currentIndex = lessons.findIndex((l) => l.id === currentLesson.id); if (currentIndex < lessons.length - 1) navigate(`/curso/${slug}/aula/${lessons[currentIndex + 1].id}`); };
-  const handleSignOut = async () => { await signOut(); navigate("/"); };
+  const handleSignOut = () => { exitGuard.confirmNavigation(async () => { await signOut(); navigate("/"); }); };
   const goToPreviousLesson = () => { if (!currentLesson) return; const i = lessons.findIndex((l) => l.id === currentLesson.id); if (i > 0) navigate(`/curso/${slug}/aula/${lessons[i - 1].id}`); };
   const goToNextLesson = () => { if (!currentLesson) return; const i = lessons.findIndex((l) => l.id === currentLesson.id); if (i < lessons.length - 1) navigate(`/curso/${slug}/aula/${lessons[i + 1].id}`); };
   const gestosAula = useSwipeHorizontal({ aoAvancar: goToNextLesson, aoVoltar: goToPreviousLesson });
@@ -243,6 +254,10 @@ const LessonPlayer = () => {
   const currentProgress = lessonsProgress.find((p) => p.lesson_id === currentLesson.id);
   const isFirstLesson = currentIndex === 0;
   const isLastLesson = currentIndex === lessons.length - 1;
+  const exitGuard = useConfirmExit({
+    enabled: videoSeconds > 0 && !currentProgress?.is_completed,
+    message: "Você está no meio de uma aula. Se sair agora, o progresso pode não ser salvo.",
+  });
 
   return (
     <>
@@ -250,6 +265,18 @@ const LessonPlayer = () => {
       {streakCelebration && <StreakCelebration newStreak={streakCelebration.newStreak} xpAwarded={streakCelebration.xpAwarded} isNewRecord={streakCelebration.isNewRecord} onClose={() => { setStreakCelebration(null); refetchXP(); }} />}
       {course && <CourseQuizModal isOpen={showCourseQuizModal} onClose={() => setShowCourseQuizModal(false)} courseId={course.id} courseTitle={course.title} onQuizPassed={() => { setQuizPassed(true); const uName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Colaborador"; generateCertificate(course.id, uName, course.title).then((cert) => { if (cert) toast.success("📜 Certificado gerado! Veja em seu perfil.", { duration: 5000 }); }); }} />}
       <FloatingProgress progress={courseProgress} lessonTitle={currentLesson.title} lessonNumber={currentIndex + 1} totalLessons={lessons.length} />
+      <AlertDialog open={exitGuard.showDialog} onOpenChange={(open) => { if (!open) exitGuard.handleCancel(); }}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle className="text-center">Sair da Aula?</AlertDialogTitle>
+            <AlertDialogDescription className="text-center">{exitGuard.message}</AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter className="sm:justify-center">
+            <AlertDialogCancel>Continuar Aula</AlertDialogCancel>
+            <AlertDialogAction onClick={exitGuard.handleConfirm} className="bg-destructive hover:bg-destructive/90">Sair</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
 
       <div className="min-h-screen flex flex-col">
         <LessonPlayerHeader courseSlug={slug!} courseTitle={course.title} userName={userName} courseProgress={courseProgress} onSignOut={handleSignOut} focusMode={focusMode} onToggleFocus={toggleFocusMode} />
@@ -308,7 +335,7 @@ const LessonPlayer = () => {
 
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 pt-8 mt-8 border-t border-border/50">
                 <Button variant="outline" onClick={goToPreviousLesson} disabled={isFirstLesson} className="h-12 px-6 rounded-xl border-border/50 gap-2"><ChevronLeft className="h-5 w-5" /><span>Aula Anterior</span></Button>
-                {isLastLesson ? <Button onClick={() => navigate(`/curso/${slug}`)} className="h-12 px-6 btn-gradient rounded-xl gap-2"><Trophy className="h-5 w-5" /><span>Concluir Curso</span></Button> : <Button onClick={goToNextLesson} className="h-12 px-6 btn-gradient rounded-xl gap-2"><span>Próxima Aula</span><ChevronRight className="h-5 w-5" /></Button>}
+                {isLastLesson ? <Button onClick={() => exitGuard.confirmNavigation(() => navigate(`/curso/${slug}`))} className="h-12 px-6 btn-gradient rounded-xl gap-2"><Trophy className="h-5 w-5" /><span>Concluir Curso</span></Button> : <Button onClick={goToNextLesson} className="h-12 px-6 btn-gradient rounded-xl gap-2"><span>Próxima Aula</span><ChevronRight className="h-5 w-5" /></Button>}
               </div>
             </div>
 

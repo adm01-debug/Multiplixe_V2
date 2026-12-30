@@ -11,7 +11,6 @@
   "src/components/gamification/WeeklyGoalTracker.tsx",
   "src/components/gamification/XPAnimations.tsx",
   "src/components/landing/GlobalSearchHint.tsx",
-  "src/components/navigation/Breadcrumb.tsx",
   "src/components/notifications/SmartReminders.tsx",
   "src/components/stats/LearningStats.tsx",
   "src/components/ui/ActionFeedback.tsx",
@@ -1869,8 +1868,8 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 0,
-   "orfao": true
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/navigation/MobileBottomNav.tsx",
@@ -3363,7 +3362,7 @@
   {
    "arquivo": "src/pages/CourseDetail.tsx",
    "exports": [],
-   "linhas": 191,
+   "linhas": 193,
    "hooks": [
     "useAuth",
     "useEffect",

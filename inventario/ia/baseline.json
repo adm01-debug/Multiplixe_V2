@@ -2,10 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "9178390cf743379c7bdb51d86cb6f0900029f656",
-  "branch": "claude/fix-inventario-skip-scripts-261231-1000",
-  "data_commit": "2026-12-30T16:41:18-03:00",
+  "commit": "98bca51e978ab54fd8666b7dc5131db61bb003df",
+  "branch": "claude/feat-breadcrumb-nas-paginas-261231-2345",
+  "data_commit": "2026-12-30T18:56:28-03:00",
   "ultimos_commits": [
+   "98bca51 chore(registro): registra PRs #153-#156 no progresso (#157)",
+   "35db34b chore(inventario): ignorar scripts na varredura do contexto de IA (#156)",
    "9178390 fix: corrige rotas do sitemap, host do robots.txt e doc de trilha (#155)",
    "49fe47a docs(plano): marca INT-002 como concluido e registra o merge da PR #153 (#154)",
    "d165bda feat: agendamento de estudo com link do Google Agenda e .ics (INT-002) (#153)",
@@ -13,9 +15,7 @@
    "66c9dfd feat(lesson): confirma saida da aula tambem pelo botao concluir curso (#151)",
    "0ff0b05 docs(progresso): registra encerramento da auditoria de worktrees (#150)",
    "d8f4629 fix(inventario): exige tamanho minimo no padrao de chave sb_secret (#149)",
-   "2f6470f fix(cls): dimensoes e lazy nas miniaturas para eliminar CLS (#148)",
-   "5a2bfed fix(cron): push e webhook so sao chamados quando ha o que entregar (#144)",
-   "d42df8c fix(push): mostra o erro real quando a leitura da chave falha (#143)"
+   "2f6470f fix(cls): dimensoes e lazy nas miniaturas para eliminar CLS (#148)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -32,23 +32,23 @@
    },
    {
     "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "inventario/ia/componentes.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/regras-dominio.md",
@@ -56,11 +56,11 @@
    },
    {
     "arquivo": "inventario/ia/grafo.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "inventario/ia/hooks.json",
-    "mudancas": 18
+    "mudancas": 19
    },
    {
     "arquivo": "src/lib/i18n.ts",
@@ -71,15 +71,19 @@
     "mudancas": 13
    },
    {
+    "arquivo": "inventario/estado/edges.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/pages/Profile.tsx",
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/edges.json",
-    "mudancas": 9
+    "arquivo": "docs/agentes/lovable-vercel.md",
+    "mudancas": 8
    },
    {
-    "arquivo": "docs/agentes/lovable-vercel.md",
+    "arquivo": "progress.txt",
     "mudancas": 8
    },
    {
@@ -91,10 +95,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "progress.txt",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/App.tsx",
     "mudancas": 7
    }
@@ -103,7 +103,7 @@
  "contagens": {
   "arquivos": 675,
   "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 76948,
+  "linhas_de_codigo": 76950,
   "componentes": 250,
   "hooks": 148,
   "paginas": 28,
@@ -309,7 +309,7 @@
   "preview": "vite preview"
  },
  "alertas": {
-  "componentes_orfaos": 25,
+  "componentes_orfaos": 24,
   "componentes_com_nome_duplicado": 3,
   "hooks_sem_uso": 21,
   "ciclos_de_import": 0,

@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `9178390cf743379c7bdb51d86cb6f0900029f656` · branch `claude/fix-inventario-skip-scripts-261231-1000` · 2026-12-30T16:41:18-03:00
+Commit: `98bca51e978ab54fd8666b7dc5131db61bb003df` · branch `claude/feat-breadcrumb-nas-paginas-261231-2345` · 2026-12-30T18:56:28-03:00
 
 ## Como usar
 
@@ -22,7 +22,7 @@ Commit: `9178390cf743379c7bdb51d86cb6f0900029f656` · branch `claude/fix-inventa
 | | |
 |---|---|
 | arquivos (codigo) | 675 (547) |
-| linhas de codigo | 76948 |
+| linhas de codigo | 76950 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 250 / 148 |
 | arquivos de teste | 104 |
@@ -129,13 +129,13 @@ Commit: `9178390cf743379c7bdb51d86cb6f0900029f656` · branch `claude/fix-inventa
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (61)
 - `inventario/estado/schema-declarado.json` (35)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/ia/baseline.json` (25)
-- `inventario/ia/INDEX.md` (25)
-- `inventario/ia/manifest.json` (25)
-- `inventario/estado/rotas.json` (22)
-- `inventario/ia/componentes.json` (21)
+- `inventario/ia/baseline.json` (26)
+- `inventario/ia/INDEX.md` (26)
+- `inventario/ia/manifest.json` (26)
+- `inventario/estado/rotas.json` (23)
+- `inventario/ia/componentes.json` (22)
 - `docs/agentes/regras-dominio.md` (20)
-- `inventario/ia/grafo.json` (19)
+- `inventario/ia/grafo.json` (20)
 
 ## Scripts npm
 

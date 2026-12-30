@@ -12,6 +12,7 @@ import { CourseQuizModal } from "@/components/quiz/CourseQuizModal";
 import { useQuizzes } from "@/hooks/useQuizzes";
 import CourseDiscussions from "@/components/discussions/CourseDiscussions";
 import StudyScheduler from "@/components/course/StudyScheduler";
+import Breadcrumb from "@/components/navigation/Breadcrumb";
 
 interface Course { id: string; title: string; slug: string; description: string | null; thumbnail_url: string | null; duration_minutes: number; level: string; instructor_name: string | null; instructor_avatar: string | null; total_lessons: number; is_featured: boolean; categories: { id: string; name: string; slug: string; color: string | null } | null; }
 interface Lesson { id: string; title: string; description: string | null; duration_seconds: number; order_index: number; is_free: boolean; }
@@ -125,6 +126,7 @@ const CourseDetail = () => {
 
         <div className="grid lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
+            <Breadcrumb customItems={[{ label: "Catálogo", href: "/catalogo" }, { label: course.title }]} />
             <CourseDetailHero title={course.title} description={course.description} category={course.categories} level={course.level} isFeatured={course.is_featured} durationText={durationText} lessonsCount={lessons.length} instructorName={course.instructor_name} />
 
             <StudyScheduler courseId={course.id} courseTitle={course.title} courseSlug={course.slug} durationMinutes={course.duration_minutes} />

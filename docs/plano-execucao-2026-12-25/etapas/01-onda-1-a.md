@@ -132,7 +132,8 @@
 - **Checklist de conclusão:**
   - [ ] PR aberta com a migration, o diff de `src/pages/Auth.tsx` e o plano de volta
   - [ ] Revisão contra o anexo de E010 registrada na PR (sem expor o detalhe)
-  - [ ] PR não mergeada; aguardando aprovação (E013)
+  - [ ] Estado anterior registrado na PR (definição atual das funções, tabelas e policies que a migration altera)
+  - [ ] PR não mergeada: só entra com aprovação humana registrada (quem/quando), em E013
 - **Evidência a anexar:** link da PR.
 - **Rollback:** fechar a PR.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.
@@ -171,7 +172,8 @@
 - **Checklist de conclusão:**
   - [ ] PR aberta com migration, ajuste da edge, ajuste do formulário e plano de volta
   - [ ] Revisão contra o anexo de E010 registrada na PR (sem expor o detalhe)
-  - [ ] PR não mergeada; aguardando aprovação (E015)
+  - [ ] Estado anterior registrado na PR (policies e grants atuais das tabelas tocadas e versão publicada da edge)
+  - [ ] PR não mergeada: só entra com aprovação humana registrada (quem/quando), em E015
 - **Evidência a anexar:** link da PR.
 - **Rollback:** fechar a PR.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.

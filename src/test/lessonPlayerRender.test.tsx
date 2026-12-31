@@ -39,9 +39,11 @@ const hoisted = vi.hoisted(() => {
     return chain;
   };
 
+  const auth = { atual: { user: { id: "user-1" }, loading: false } };
   return {
     estado,
     espera,
+    auth,
     from: vi.fn((nome: string) => ({
       select: () => criarConsulta(nome),
       insert: async () => ({ error: null }),
@@ -93,7 +95,7 @@ vi.mock("framer-motion", () => {
 });
 
 vi.mock("@/hooks/useAuth", () => ({
-  useAuth: () => ({ user: { id: "user-1", email: "aluno@teste.com" }, loading: false, signOut: vi.fn(), session: null }),
+  useAuth: () => hoisted.auth.atual,
 }));
 vi.mock("@/hooks/useConfetti", () => ({ useConfetti: () => ({ fireLessonComplete: vi.fn(), fireCourseComplete: vi.fn() }) }));
 vi.mock("@/hooks/useUserXP", () => ({ useUserXP: () => ({ addXP: vi.fn(), refetch: vi.fn(), xp: 0, level: 1 }) }));
@@ -147,6 +149,7 @@ const renderTela = () => {
 
 describe("LessonPlayer — montagem da tela de aula", () => {
   beforeEach(() => {
+    hoisted.auth.atual = { user: { id: "user-1" }, loading: false };
     hoisted.from.mockClear();
     navigateMock.mockClear();
   });
@@ -168,5 +171,28 @@ describe("LessonPlayer — montagem da tela de aula", () => {
     await screen.findAllByText(/Aula Um de Teste|Curso de Teste/i, undefined, { timeout: 5000 });
     const destinos = navigateMock.mock.calls.map((c) => String(c[0]));
     expect(destinos).not.toContain("/auth");
+  });
+
+  it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", async () => {
+    hoisted.auth.atual = { user: null, loading: true };
+    const client = new QueryClient({
+      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+    });
+    const arvore = (
+      <QueryClientProvider client={client}>
+        <TooltipProvider>
+          <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
+            <Routes>
+              <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
+            </Routes>
+          </MemoryRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    );
+    const { rerender } = render(arvore);
+    hoisted.auth.atual = { user: { id: "u1" }, loading: false };
+    expect(() => rerender(arvore)).not.toThrow();
+    const titulos = await screen.findAllByText(/Aula Um de Teste|Curso de Teste/i, undefined, { timeout: 5000 });
+    expect(titulos.length).toBeGreaterThan(0);
   });
 });

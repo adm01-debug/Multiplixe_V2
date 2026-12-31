@@ -69,7 +69,7 @@
 - **Escopo — NÃO fazer:** aplicar (E130); apagar órfãos sem aprovação explícita para cada tabela.
 - **Arquivos/objetos esperados:** nova migration (chaves estrangeiras das tabelas listadas na PR); `supabase/tests/`
 - **Checklist de conclusão:**
-  - [ ] Tabela "tabela × órfãos × regra escolhida" registrada na PR
+  - [ ] Estado anterior registrado na PR: tabela "tabela × órfãos × regra escolhida"
   - [ ] Escolha de D09 registrada (quem/quando), incluindo o destino dos certificados
   - [ ] PR aberta com migration, inversa e casos; CI verde (link)
   - [ ] Aprovação humana registrada (quem/quando) para aplicar e para a limpeza de órfãos
@@ -123,13 +123,15 @@
 - **Rastreio:** AT-18-A2 · AT-18-C2
 - **Onda / ordem:** Onda 7 · depois de E125 · paralelizável com E126, E127, E128
 - **Objetivo de negócio:** o código volta a ser conferido contra o banco que existe.
-- **Tipo:** código-front · **Risco:** R1 · **Esforço:** P · **Aprovação humana:** não
+- **Tipo:** código-front · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim
 - **Decisão pendente:** nenhuma
 - **Contexto mínimo (fonte):** dimensão 18: `src/integrations/supabase/types.ts` desatualizado (falta `push_subscriptions`, `push_vapid_public_key`, `get_quiz_options_publicas`), e por isso o código contorna com `as never`. Ação: `supabase gen types typescript`; "o Lovable regrava esse arquivo".
 - **Escopo — fazer:** 1) gerar os tipos a partir da homologação (igual à produção depois de E090); 2) corrigir os erros de compilação que aparecerem; 3) passo no CI que falha se o arquivo estiver diferente do gerado a partir do banco recriado.
 - **Escopo — NÃO fazer:** editar o arquivo à mão; tirar os `as never` (E133).
 - **Arquivos/objetos esperados:** `src/integrations/supabase/types.ts`; workflow do job de banco
 - **Checklist de conclusão:**
+  - [ ] Aprovação humana registrada (quem/quando) para o passo novo no CI
+  - [ ] Estado anterior registrado (workflow antes, na PR)
   - [ ] `rg -n "push_subscriptions" src/integrations/supabase/types.ts` → encontra a tabela
   - [ ] `npx tsc --noEmit -p tsconfig.app.json` → 0 erros
   - [ ] CI: tipos diferentes do gerado → falha (PR de prova, link, fechada sem merge)
@@ -162,16 +164,18 @@
 - **Rastreio:** AT-18-A1 · AT-18-C3
 - **Onda / ordem:** Onda 7 · depois de E133 · paralelizável com E126, E128, E141
 - **Objetivo de negócio:** erro de "valor vazio" em regra de negócio passa a ser pego na compilação.
-- **Tipo:** código-front · **Risco:** R1 · **Esforço:** G · **Aprovação humana:** não
+- **Tipo:** código-front · **Risco:** R3 · **Esforço:** G · **Aprovação humana:** sim
 - **Decisão pendente:** nenhuma
 - **Contexto mínimo (fonte):** dimensão 18, achado 1: `strict: false`, `strictNullChecks: false`, `noImplicitAny: false`. Ação: `tsconfig.strict.json` com `lib/` e `hooks/` primeiro, lista que só cresce, conferido no CI.
 - **Escopo — fazer:** 1) criar `tsconfig.strict.json` cobrindo `src/lib` e `src/hooks`; 2) corrigir os erros; 3) chamar a compilação estrita no passo de typecheck do CI.
 - **Escopo — NÃO fazer:** silenciar com `!` ou `as`; cobrir `components` e `pages` (E135).
 - **Arquivos/objetos esperados:** `tsconfig.strict.json`, `.github/workflows/guardas.yml`, arquivos de `src/lib` e `src/hooks`
 - **Checklist de conclusão:**
+  - [ ] Aprovação humana registrada (quem/quando) para alterar o workflow
+  - [ ] Estado anterior registrado (workflow antes, na PR)
   - [ ] `npx tsc --noEmit -p tsconfig.strict.json` → 0 erros
   - [ ] Contagem de `!` e de `as` em `src/lib` e `src/hooks` não maior que antes (números na PR)
-  - [ ] CI roda a compilação estrita (log) — a alteração do workflow tem aprovação registrada (quem/quando)
+  - [ ] CI roda a compilação estrita (log)
   - [ ] PR mergeada e deploy `READY` (id); em produção login, aula e quiz funcionam (capturas)
 - **Evidência a anexar:** link da PR, id do deploy, saída do `tsc`.
 - **Rollback:** reverter a PR.
@@ -179,7 +183,7 @@
 
 ### E135 — Modo estrito de tipos no projeto inteiro
 - **Rastreio:** AT-18-A1 · AT-18-C3
-- **Onda / ordem:** Onda 7 · depois de E134, E139 · paralelizável com E145, E148
+- **Onda / ordem:** Onda 7 · depois de E134 · paralelizável com E145, E148
 - **Objetivo de negócio:** o trabalho de tipagem que já existe passa a proteger todas as telas.
 - **Tipo:** código-front · **Risco:** R1 · **Esforço:** G · **Aprovação humana:** não
 - **Decisão pendente:** nenhuma

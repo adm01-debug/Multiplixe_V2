@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "nos": 547,
- "arestas": 1586,
+ "arestas": 1589,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -2032,6 +2032,7 @@
    "src/components/catalog/SavedFilters.tsx",
    "src/components/catalog/SearchInput.tsx",
    "src/components/catalog/ViewToggle.tsx",
+   "src/components/navigation/Breadcrumb.tsx",
    "src/components/skeletons/PageSkeletons.tsx",
    "src/components/ui/CacheIndicator.tsx",
    "src/components/ui/button.tsx",
@@ -2165,6 +2166,7 @@
    "src/components/EmptyState.tsx",
    "src/components/VirtualizedLearningPathGrid.tsx",
    "src/components/learning-paths/LearningPathCard.tsx",
+   "src/components/navigation/Breadcrumb.tsx",
    "src/components/skeletons/PageSkeletons.tsx",
    "src/components/ui/CacheIndicator.tsx",
    "src/components/ui/button.tsx",
@@ -2259,6 +2261,7 @@
    "src/components/SimpleEmptyState.tsx",
    "src/components/layout/AppLayout.tsx",
    "src/components/layout/PageHeader.tsx",
+   "src/components/navigation/Breadcrumb.tsx",
    "src/components/seo/DynamicSEO.tsx",
    "src/components/skeletons/PageSkeletons.tsx",
    "src/components/ui/badge.tsx",

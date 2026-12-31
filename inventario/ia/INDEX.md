@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `98bca51e978ab54fd8666b7dc5131db61bb003df` · branch `claude/feat-breadcrumb-nas-paginas-261231-2345` · 2026-12-30T18:56:28-03:00
+Commit: `76e55821bbfbb616135ac0d7172db1d0f0e91df6` · branch `main` · 2026-12-30T20:58:47-03:00
 
 ## Como usar
 
@@ -21,13 +21,13 @@ Commit: `98bca51e978ab54fd8666b7dc5131db61bb003df` · branch `claude/feat-breadc
 
 | | |
 |---|---|
-| arquivos (codigo) | 675 (547) |
-| linhas de codigo | 76950 |
+| arquivos (codigo) | 676 (547) |
+| linhas de codigo | 77000 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 250 / 148 |
 | arquivos de teste | 104 |
 | edge functions | 13 |
-| tabelas / migrations | 77 / 101 |
+| tabelas / migrations | 77 / 102 |
 
 ## Divida medida
 
@@ -79,14 +79,14 @@ Commit: `98bca51e978ab54fd8666b7dc5131db61bb003df` · branch `claude/feat-breadc
 | `export-user-data` | 64 | SUPABASE_ANON_KEY, SUPABASE_URL | 1 | certificates, notifications, profiles, user_achievements, user_course_progress |
 | `generate-certificate` | 211 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | 1 | user_course_progress, user_quiz_attempts |
 | `generate-sitemap` | 62 | APP_PUBLIC_URL, SUPABASE_ANON_KEY, SUPABASE_URL | **ninguem** | courses, learning_paths, playbooks, training_videos |
-| `send-push` | 74 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | notifications, push_subscriptions |
+| `send-push` | 122 | PUSH_VAPID_SUBJECT, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 2 | notifications, push_subscriptions |
 | `send-security-alert` | 166 | SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | **ninguem** | notifications, security_alerts, user_roles |
 | `webhook-dispatch` | 221 | SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | webhook_deliveries |
 | `weekly-admin-digest` | 285 | RESEND_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_URL | 3 | courses, profiles, user_course_progress, user_lesson_progress, user_roles, user_streaks, user_xp_history |
 
 ## Banco (declarado pelo repo)
 
-77 tabelas · 215 policies · 116 funcoes · 9 cron jobs · 1 bucket(s) · 101 migrations
+77 tabelas · 215 policies · 116 funcoes · 9 cron jobs · 1 bucket(s) · 102 migrations
 
 > nada aqui prova o banco ao vivo: types.ts e uma foto do momento em que o Lovable o gerou e o replay e o que o repo pediu. Para o estado real: scripts/inventario/banco.sql + gerar-banco.mjs.
 
@@ -129,13 +129,13 @@ Commit: `98bca51e978ab54fd8666b7dc5131db61bb003df` · branch `claude/feat-breadc
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (61)
 - `inventario/estado/schema-declarado.json` (35)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/ia/baseline.json` (26)
-- `inventario/ia/INDEX.md` (26)
-- `inventario/ia/manifest.json` (26)
-- `inventario/estado/rotas.json` (23)
-- `inventario/ia/componentes.json` (22)
+- `inventario/ia/baseline.json` (27)
+- `inventario/ia/INDEX.md` (27)
+- `inventario/ia/manifest.json` (27)
+- `inventario/estado/rotas.json` (24)
+- `inventario/ia/componentes.json` (23)
+- `inventario/ia/grafo.json` (21)
 - `docs/agentes/regras-dominio.md` (20)
-- `inventario/ia/grafo.json` (20)
 
 ## Scripts npm
 

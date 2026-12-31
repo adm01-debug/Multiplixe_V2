@@ -1,22 +1,22 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "gerado_em": "2026-12-30T22:30:35.859Z",
- "commit": "98bca51e978ab54fd8666b7dc5131db61bb003df",
- "branch": "claude/feat-breadcrumb-nas-paginas-261231-2345",
+ "gerado_em": "2026-12-31T01:07:36.738Z",
+ "commit": "76e55821bbfbb616135ac0d7172db1d0f0e91df6",
+ "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
  "node": "v24.22.2",
  "arquivos": {
-  "INDEX.md": "36a923498fb499e4",
-  "baseline.json": "7a3f252d8bc27f88",
+  "INDEX.md": "9e2a431be5622bd1",
+  "baseline.json": "db59239a1ef93170",
   "componentes.json": "48fa39a6c546172b",
   "grafo.json": "6b4e710fe58f84dd",
   "hooks.json": "3763578ccfc71e0a"
  },
  "contagens": {
-  "arquivos": 675,
+  "arquivos": 676,
   "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 76950,
+  "linhas_de_codigo": 77000,
   "componentes": 250,
   "hooks": 148,
   "paginas": 28,
@@ -24,7 +24,7 @@
   "edge_functions": 13,
   "rotas": 28,
   "tabelas": 77,
-  "migrations": 101
+  "migrations": 102
  },
  "erros": []
 }

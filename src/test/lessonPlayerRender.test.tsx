@@ -171,9 +171,25 @@ describe("LessonPlayer — montagem da tela de aula", () => {
     expect(destinos).not.toContain("/auth");
   });
   it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", () => {
+    const tela = () => {
+      const client = new QueryClient({
+        defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+      });
+      return (
+        <QueryClientProvider client={client}>
+          <TooltipProvider>
+            <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
+              <Routes>
+                <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
+              </Routes>
+            </MemoryRouter>
+          </TooltipProvider>
+        </QueryClientProvider>
+      );
+    };
     hoisted.auth.atual = { user: null, loading: true };
-    const { rerender } = render(renderTela());
+    const { rerender } = render(tela());
     hoisted.auth.atual = { user: { id: "u1" }, loading: false };
-    expect(() => rerender(renderTela())).not.toThrow();
+    expect(() => rerender(tela())).not.toThrow();
   }, 15000);
 });

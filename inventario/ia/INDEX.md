@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `64a168f830533ca4d1db46beb170b5e91461de73` · branch `claude/feat-breadcrumb-rotas-261231-2359` · 2026-12-30T22:07:57-03:00
+Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadcrumb-paginas-261231-0009` · 2026-12-30T22:53:36-03:00
 
 ## Como usar
 
@@ -22,7 +22,7 @@ Commit: `64a168f830533ca4d1db46beb170b5e91461de73` · branch `claude/feat-breadc
 | | |
 |---|---|
 | arquivos (codigo) | 676 (547) |
-| linhas de codigo | 77008 |
+| linhas de codigo | 77014 |
 | paginas / rotas | 28 / 28 |
 | componentes / hooks | 250 / 148 |
 | arquivos de teste | 104 |
@@ -133,7 +133,7 @@ Commit: `64a168f830533ca4d1db46beb170b5e91461de73` · branch `claude/feat-breadc
 - `inventario/ia/manifest.json` (28)
 - `src/integrations/supabase/types.ts` (28)
 - `inventario/estado/rotas.json` (24)
-- `inventario/ia/componentes.json` (23)
+- `inventario/ia/componentes.json` (24)
 - `inventario/ia/grafo.json` (21)
 - `docs/agentes/regras-dominio.md` (20)
 

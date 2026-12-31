@@ -2,11 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "64a168f830533ca4d1db46beb170b5e91461de73",
-  "branch": "claude/feat-breadcrumb-rotas-261231-2359",
-  "data_commit": "2026-12-30T22:07:57-03:00",
+  "commit": "a974e3e27a52a10db554da992cbb85f2ead325ac",
+  "branch": "claude/feat-breadcrumb-paginas-261231-0009",
+  "data_commit": "2026-12-30T22:53:36-03:00",
   "ultimos_commits": [
-   "64a168f feat(breadcrumb): cobre as rotas de playbooks, loja, avaliacoes e onboarding",
+   "a974e3e feat(breadcrumb): cobre as 9 rotas restantes no Breadcrumb (#159)",
    "76e5582 fix(push): chave publica lida do cofre e fila so de quem tem aparelho (#147)",
    "5a40091 feat(curso): exibe breadcrumb na pagina do curso (#158)",
    "98bca51 chore(registro): registra PRs #153-#156 no progresso (#157)",
@@ -48,7 +48,7 @@
    },
    {
     "arquivo": "inventario/ia/componentes.json",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "inventario/ia/grafo.json",
@@ -103,7 +103,7 @@
  "contagens": {
   "arquivos": 676,
   "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 77008,
+  "linhas_de_codigo": 77014,
   "componentes": 250,
   "hooks": 148,
   "paginas": 28,

@@ -1868,7 +1868,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -3337,7 +3337,7 @@
   {
    "arquivo": "src/pages/Catalog.tsx",
    "exports": [],
-   "linhas": 278,
+   "linhas": 280,
    "hooks": [
     "useAuth",
     "useCallback",
@@ -3495,7 +3495,7 @@
    "exports": [
     "LearningPaths"
    ],
-   "linhas": 194,
+   "linhas": 195,
    "hooks": [
     "useAuth",
     "useCallback",
@@ -3615,7 +3615,7 @@
   {
    "arquivo": "src/pages/Playbooks.tsx",
    "exports": [],
-   "linhas": 121,
+   "linhas": 124,
    "hooks": [
     "useFuzzySearch",
     "useMemo",

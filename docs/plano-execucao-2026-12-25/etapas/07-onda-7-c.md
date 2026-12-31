@@ -23,21 +23,23 @@
 
 ### E149 — Medir a velocidade real das telas
 - **Rastreio:** AT-10-C5 · LOV-P5 · AT-NA-3
-- **Onda / ordem:** Onda 7 · depois de E041 · paralelizável com E139, E142, E151
+- **Onda / ordem:** Onda 7 · depois de E041, E090 · paralelizável com E139, E142, E151
 - **Objetivo de negócio:** "o sistema está lento" passa a ter número por tela, medido no aparelho do colaborador.
-- **Tipo:** código-front · **Risco:** R1 · **Esforço:** P · **Aprovação humana:** não
-- **Decisão pendente:** nenhuma
+- **Tipo:** código-front · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim
+- **Decisão pendente:** D04
 - **Contexto mínimo (fonte):** ação "Web Vitals em campo" (dimensão 10): ligar o Speed Insights da Vercel ou gravar as medidas em `app_events`; aceite: LCP p75 por rota visível. `.lovable/plan.md` registra "P5 — Lighthouse pass final" e "10/10 absoluto"; a auditoria mediu LCP de 3,9 s em laboratório (26/11) e não pôde medir o site, que estava pausado.
 - **Escopo — fazer:** 1) registrar LCP, CLS e INP por rota em `app_events` usando a API do navegador (sem dependência nova; se a biblioteca `web-vitals` ou o Speed Insights forem preferidos, avisar na PR e levar custo ao dono); 2) consulta de p75 por rota em `docs/slo.md`.
 - **Escopo — NÃO fazer:** otimizar telas (E164); registrar dado pessoal junto da medida.
-- **Arquivos/objetos esperados:** `src/lib/telemetry.ts`, `src/main.tsx`, `docs/slo.md`; a lista fechada de eventos de `app_events` recebe o evento novo por migration (R3, pelo trilho de E090, com aprovação registrada)
+- **Arquivos/objetos esperados:** `src/lib/telemetry.ts`, `src/main.tsx`, `docs/slo.md`; nova migration que inclui o evento novo na lista fechada de `app_events`, aplicada pelo trilho de E090
 - **Checklist de conclusão:**
-  - [ ] PR mergeada e deploy `READY` (id)
+  - [ ] Aprovação humana registrada (quem/quando) para a migration do evento novo
+  - [ ] Estado anterior registrado (lista de eventos aceitos por `app_events` antes da mudança)
+  - [ ] Migration aplicada (run), PR mergeada e deploy `READY` (id)
   - [ ] Em produção: navegar por 3 telas gera medidas em `app_events` (consulta anexada)
   - [ ] Consulta de LCP p75 por rota devolve número para as telas visitadas (saída anexada)
   - [ ] Inventário atualizado: AT-10-C5, LOV-P5, AT-NA-3 → resolvido (E009, E149)
-- **Evidência a anexar:** link da PR, id do deploy, consultas.
-- **Rollback:** reverter a PR.
+- **Evidência a anexar:** link da PR, run, id do deploy, consultas.
+- **Rollback:** reverter a PR e aplicar a migration inversa.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.
 
 ### E150 — Tela de registros do sistema no admin

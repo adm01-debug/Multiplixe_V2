@@ -210,3 +210,17 @@ GOTCHA adicional: o script de guardas chama-se "guards" (npm run guards), NAO "g
 GOTCHA adicional: git commit -F <arquivo> NAO faz stage automatico; usar git add -A antes.
 GOTCHA adicional: nunca passar JS com aspas/parenteses dentro de bash -c "..." no PowerShell
   (ParserError). Escrever o script Node em arquivo e rodar por caminho.
+
+========================================================================
+2026-12-31 (continuacao) — E006/E007 e registro #160-#164
+========================================================================
+- E006 (gancho chamado depois do retorno em LessonPlayer): commit 5b985c1 (PR #162, mergeada).
+  useConfirmExit passou para antes dos returns antecipados; guarda "Carregando aula" ajustada.
+- E007 (teste de regressao da tela de aula): src/test/lessonPlayerRender.test.tsx (206 linhas),
+  4 testes. Falha (vermelho) no commit 66c9dfd com "Rendered more hooks than during the
+  previous render"; passa verde no codigo corrigido. PR #164 mergeada, mergeCommit 5cede85.
+- Branch local duplicada do E007 (0437) apontava para ce2fafc (identica a main), diff zero,
+  removida com prova de conteudo; branch remota da PR apagada pelo --delete-branch.
+- Registro de progresso anterior: PR #163 (ce2fafc).
+- Proximas etapas do plano: E008 (Vercel) BLOQUEADA por D01 (teto de gasto);
+  E009 depende de E008.

@@ -14,7 +14,7 @@
     "policies": 215,
     "cron_jobs": 9,
     "buckets": 1,
-    "migrations": 101,
+    "migrations": 102,
     "alertas": 4,
     "problemas": 3
   },
@@ -2318,7 +2318,7 @@
       "retorno": null,
       "security_definer": true,
       "search_path": "public",
-      "criada_em": "20261129170000_web_push.sql",
+      "criada_em": "20261227170000_push_chave_publica_do_cofre.sql",
       "uso_no_codigo": {
         "src": 1,
         "edges": 1

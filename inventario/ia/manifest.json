@@ -1,22 +1,22 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "gerado_em": "2026-12-30T20:22:48.784Z",
- "commit": "9178390cf743379c7bdb51d86cb6f0900029f656",
- "branch": "claude/fix-inventario-skip-scripts-261231-1000",
+ "gerado_em": "2026-12-31T01:07:36.738Z",
+ "commit": "76e55821bbfbb616135ac0d7172db1d0f0e91df6",
+ "branch": "main",
  "gerador": "scripts/ai-context/gerar.mjs",
  "node": "v24.22.2",
  "arquivos": {
-  "INDEX.md": "6e2e0cacdd38c58c",
-  "baseline.json": "b924508c3f33eac1",
-  "componentes.json": "af9500352d709c9a",
-  "grafo.json": "f471f9e18a9db85d",
+  "INDEX.md": "9e2a431be5622bd1",
+  "baseline.json": "db59239a1ef93170",
+  "componentes.json": "48fa39a6c546172b",
+  "grafo.json": "6b4e710fe58f84dd",
   "hooks.json": "3763578ccfc71e0a"
  },
  "contagens": {
-  "arquivos": 675,
+  "arquivos": 676,
   "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 76948,
+  "linhas_de_codigo": 77000,
   "componentes": 250,
   "hooks": 148,
   "paginas": 28,
@@ -24,7 +24,7 @@
   "edge_functions": 13,
   "rotas": 28,
   "tabelas": 77,
-  "migrations": 101
+  "migrations": 102
  },
  "erros": []
 }

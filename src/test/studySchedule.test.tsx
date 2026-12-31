@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, fireEvent, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { format, setDate, startOfMonth } from "date-fns";
+import { addDays, format, setDate, startOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -130,8 +130,12 @@ describe("StudySchedulePanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Agendar$/ }));
     const dialog = await screen.findByRole("dialog");
 
+    const alvo = addDays(new Date(), 2);
+    const iso = format(alvo, "yyyy-MM-dd");
+    const esperado = format(alvo, "dd 'de' MMMM", { locale: ptBR });
+
     fireEvent.change(within(dialog).getByLabelText("Data"), {
-      target: { value: "2026-12-01" },
+      target: { value: iso },
     });
     fireEvent.change(within(dialog).getByLabelText("Hora (opcional)"), {
       target: { value: "19:30" },
@@ -142,13 +146,13 @@ describe("StudySchedulePanel", () => {
     expect(hoisted.insert.mock.calls[0][0]).toMatchObject({
       user_id: "user-1",
       course_id: null,
-      scheduled_date: "2026-12-01",
+      scheduled_date: iso,
       scheduled_time: "19:30:00",
       duration_minutes: 30,
     });
 
     expect(await screen.findByText("Estudo livre")).toBeTruthy();
-    expect(screen.getByText("01 de dezembro")).toBeTruthy();
+    expect(screen.getByText(esperado)).toBeTruthy();
     expect(screen.getByText("19:30")).toBeTruthy();
     expect(screen.getByText("30 min")).toBeTruthy();
   });

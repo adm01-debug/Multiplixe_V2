@@ -40,7 +40,12 @@ const hoisted = vi.hoisted(() => {
   };
 
   return {
-    auth: { atual: { user: { id: "u1" } as { id: string } | null, loading: false as boolean } },
+    auth: {
+      atual: {
+        user: { id: "u1" } as { id: string } | null,
+        loading: false as boolean,
+      },
+    },
     estado,
     espera,
     from: vi.fn((nome: string) => ({
@@ -182,11 +187,11 @@ describe("LessonPlayer — montagem da tela de aula", () => {
             </TooltipProvider>
           </QueryClientProvider>
         );
-        render(tela());
+        const { rerender } = render(tela());
         await screen.findByText(/Carregando aula/i, undefined, { timeout: 5000 });
         await act(async () => {
           hoisted.auth.atual = { user: { id: "u1" }, loading: false };
-          hoisted.estado.resolver?.();
+          rerender(tela());
         });
         await waitFor(() => {
           expect(screen.queryByText(/Carregando aula/i)).toBeNull();
@@ -198,4 +203,6 @@ describe("LessonPlayer — montagem da tela de aula", () => {
         hoisted.auth.atual = { user: { id: "u1" }, loading: false };
       }
     }, 15000);
+  });
 });
+

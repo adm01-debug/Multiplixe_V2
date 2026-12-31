@@ -244,6 +244,12 @@ const LessonPlayer = () => {
   const goToNextLesson = () => { if (!currentLesson) return; const i = lessons.findIndex((l) => l.id === currentLesson.id); if (i < lessons.length - 1) navigate(`/curso/${slug}/aula/${lessons[i + 1].id}`); };
   const gestosAula = useSwipeHorizontal({ aoAvancar: goToNextLesson, aoVoltar: goToPreviousLesson });
 
+  const aulaConcluida = lessonsProgress.some((p) => p.lesson_id === currentLesson?.id && p.is_completed);
+  const exitGuard = useConfirmExit({
+    enabled: videoSeconds > 0 && !aulaConcluida,
+    message: "Você está no meio de uma aula. Se sair agora, o progresso pode não ser salvo.",
+  });
+
   if (authLoading || loading) return <div className="min-h-screen flex items-center justify-center"><div className="flex flex-col items-center gap-4"><div className="relative"><div className="w-16 h-16 rounded-full bg-gradient-to-r from-primary to-secondary animate-spin-slow" /><div className="absolute inset-2 bg-background rounded-full" /><Loader2 className="absolute inset-0 m-auto h-6 w-6 animate-spin text-primary" /></div><p className="text-muted-foreground font-medium animate-pulse">Carregando aula...</p></div></div>;
   if (!user || !course || !currentLesson) return null;
 
@@ -254,11 +260,6 @@ const LessonPlayer = () => {
   const currentProgress = lessonsProgress.find((p) => p.lesson_id === currentLesson.id);
   const isFirstLesson = currentIndex === 0;
   const isLastLesson = currentIndex === lessons.length - 1;
-  const exitGuard = useConfirmExit({
-    enabled: videoSeconds > 0 && !currentProgress?.is_completed,
-    message: "Você está no meio de uma aula. Se sair agora, o progresso pode não ser salvo.",
-  });
-
   return (
     <>
       <AchievementUnlocked achievement={currentNewAchievement} onClose={handleDismissNewAchievement} />

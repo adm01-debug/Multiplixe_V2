@@ -39,11 +39,9 @@ const hoisted = vi.hoisted(() => {
     return chain;
   };
 
-  const auth = { atual: { user: null as null | { id: string }, loading: true } };
   return {
     estado,
     espera,
-    auth,
     from: vi.fn((nome: string) => ({
       select: () => criarConsulta(nome),
       insert: async () => ({ error: null }),
@@ -62,7 +60,6 @@ vi.mock("@/integrations/supabase/client", () => ({
 
 vi.mock("react-router-dom", async (importOriginal) => {
   const real = await importOriginal<typeof import("react-router-dom")>();
-  const auth = { atual: { user: null as null | { id: string }, loading: true } };
   return {
     ...real,
     useParams: () => ({ slug: "curso-teste", lessonId: "aula-1" }),
@@ -82,7 +79,6 @@ vi.mock("framer-motion", () => {
     };
     return Componente;
   };
-  const auth = { atual: { user: null as null | { id: string }, loading: true } };
   return {
     motion: new Proxy({}, { get: (_t, tag: string) => criar(tag) }),
     AnimatePresence: ({ children }: { children?: React.ReactNode }) => <>{children}</>,

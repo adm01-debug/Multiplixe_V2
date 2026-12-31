@@ -162,32 +162,40 @@ describe("LessonPlayer — montagem da tela de aula", () => {
     expect(destinos).not.toContain("/auth");
   });
     it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", async () => {
-      const erros = [];
+      hoisted.auth.atual = { user: null, loading: true };
+      const erros: string[] = [];
       const spy = vi.spyOn(console, "error").mockImplementation((...a) => {
         erros.push(a.map((x) => String(x)).join(" "));
       });
-      const client = new QueryClient({
-        defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-      });
-      const tela = () => (
-        <QueryClientProvider client={client}>
-          <TooltipProvider>
-            <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
-              <Routes>
-                <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
-              </Routes>
-            </MemoryRouter>
-          </TooltipProvider>
-        </QueryClientProvider>
-      );
-      hoisted.auth.atual = { user: null, loading: true };
-      const { rerender } = render(tela());
-      hoisted.auth.atual = { user: { id: "u1" }, loading: false };
-      rerender(tela());
-      await waitFor(
-        () => expect(erros.join("\n")).not.toMatch(/Rendered more hooks/),
-        { timeout: 5000 },
-      );
-      spy.mockRestore();
+      try {
+        const client = new QueryClient({
+          defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+        });
+        const tela = () => (
+          <QueryClientProvider client={client}>
+            <TooltipProvider>
+              <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
+                <Routes>
+                  <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
+                </Routes>
+              </MemoryRouter>
+            </TooltipProvider>
+          </QueryClientProvider>
+        );
+        render(tela());
+        await screen.findByText(/Carregando aula/i, undefined, { timeout: 5000 });
+        await act(async () => {
+          hoisted.auth.atual = { user: { id: "u1" }, loading: false };
+          hoisted.estado.resolver?.();
+        });
+        await waitFor(() => {
+          expect(screen.queryByText(/Carregando aula/i)).toBeNull();
+        }, { timeout: 5000 });
+        await screen.findAllByText(/Aula Um de Teste|Curso de Teste/i, undefined, { timeout: 5000 });
+        expect(erros.join("\n")).not.toMatch(/Rendered more hooks/i);
+      } finally {
+        spy.mockRestore();
+        hoisted.auth.atual = { user: { id: "u1" }, loading: false };
+      }
     }, 15000);
 });

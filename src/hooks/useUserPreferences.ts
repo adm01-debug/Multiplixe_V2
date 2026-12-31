@@ -51,6 +51,7 @@ export const useUserPreferences = () => {
 
   // Sync with server when user is logged in
   useEffect(() => {
+    let ativo = true;
     const loadServerPreferences = async () => {
       if (!user?.id) return;
 
@@ -69,11 +70,12 @@ export const useUserPreferences = () => {
       } catch {
         // Silent fail
       } finally {
-        setIsLoading(false);
+        if (ativo) setIsLoading(false);
       }
     };
 
     loadServerPreferences();
+    return () => { ativo = false; };
   }, [user?.id]);
 
   const updatePreference = useCallback(

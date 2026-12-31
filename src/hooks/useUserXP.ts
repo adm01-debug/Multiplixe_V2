@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 
@@ -23,21 +23,28 @@ export const useUserXP = () => {
   const [userXP, setUserXP] = useState<UserXP | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const montado = useRef(true);
+  useEffect(() => () => { montado.current = false; }, []);
 
   const fetchUserXP = useCallback(async () => {
     if (!user) {
-      setUserXP(null);
-      setLoading(false);
+      if (montado.current) {
+        setUserXP(null);
+        setLoading(false);
+      }
       return;
     }
 
     try {
+      if (!montado.current) return;
       setLoading(true);
       const { data, error: fetchError } = await supabase
         .from('user_xp')
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
+
+      if (!montado.current) return;
 
       if (fetchError) {
         setError(fetchError.message);
@@ -57,18 +64,18 @@ export const useUserXP = () => {
           .single();
 
         if (insertError) {
-          setError(insertError.message);
+          if (montado.current) setError(insertError.message);
           return;
         }
 
-        setUserXP(newData);
+        if (montado.current) setUserXP(newData);
       } else {
         setUserXP(data);
       }
     } catch {
-      setError('Failed to fetch XP data');
+      if (montado.current) setError('Failed to fetch XP data');
     } finally {
-      setLoading(false);
+      if (montado.current) setLoading(false);
     }
   }, [user]);
 

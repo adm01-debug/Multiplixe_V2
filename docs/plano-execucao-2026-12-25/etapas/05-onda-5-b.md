@@ -3,7 +3,7 @@
 > Restauração provada, publicação por workflow e testes de regra num banco de verdade. Regras globais em [PLANO_200_ETAPAS.md](../PLANO_200_ETAPAS.md).
 
 ### E088 — Restaurar um backup de prova e escrever o passo a passo
-- **Rastreio:** AT-08-A1 · AT-08-C1 · AT-07-C3
+- **Rastreio:** AT-08-A1 · AT-08-C1 · AT-07-C4
 - **Onda / ordem:** Onda 5 · depois de E081, E087 · paralelizável com E085, E089
 - **Objetivo de negócio:** backup passa a ser um caminho de volta testado, e não um arquivo guardado.
 - **Tipo:** infra · **Risco:** R3 · **Esforço:** M · **Aprovação humana:** sim

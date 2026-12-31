@@ -105,7 +105,7 @@ vi.mock("@/hooks/usePlatformSettings", () => ({
   usePlatformSettings: () => ({ settings: { enableXP: true, enableCertificates: true } }),
 }));
 vi.mock("@/hooks/useVideoOffline", () => ({
-  useVideoOffline: () => ({ salvo: false, baixando: false, progresso: 0, baixar: vi.fn(), remover: vi.fn(), suportado: false }),
+  useVideoOffline: () => ({ salvo: false, baixando: false, progresso: 0, baixar: vi.fn(), remover: vi.fn(), suportado: false, videos: [], totalFormatado: "0 B", cancelar: vi.fn(), limparTudo: vi.fn() }),
 }));
 vi.mock("@/hooks/useSwipeHorizontal", () => ({ useSwipeHorizontal: () => ({ handlers: {} }) }));
 vi.mock("@/hooks/useT", () => ({ useT: () => (k: string) => k }));

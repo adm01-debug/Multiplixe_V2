@@ -10,6 +10,7 @@
 | Repositório | `adm01-debug/Multiplixe_V2`, branch base `main` |
 | Pedido do dono | 25/12/2026 (a pasta leva essa data); plano escrito em 31/12/2026 |
 | HEAD da `main` usado | `b92a7a9` (31/12/2026) |
+| `main` depois do plano | `5b985c1` (31/12/2026, PR #162): mexe em `src/pages/LessonPlayer.tsx` e cria `src/test/lessonPlayerGuarda.test.tsx`, o mesmo assunto de E006 e E007. As duas etapas estão marcadas para revalidar (seção 9) |
 | HEAD auditado pela fonte | `a974e3e`; de lá até `b92a7a9` só mudaram `src/pages/Catalog.tsx`, `LearningPaths.tsx` e `Playbooks.tsx` (PR #160) e documentos |
 | Itens em aberto | 280 (275 com etapa, 5 só com decisão) |
 | Itens excluídos | 95 (ver seção 11) |
@@ -217,9 +218,11 @@ A auditoria técnica não numera os seus itens. Os IDs abaixo foram derivados pa
 
 Em [MATRIZ_RASTREIO.md](MATRIZ_RASTREIO.md): 275 itens, cada um com as etapas que o resolvem. Itens sem etapa: os 5 de D23 (seção 3) e os 95 excluídos (seção 11). Nenhum ID da fonte fica sem destino.
 
-## 9. Diferenças conhecidas entre o texto das etapas e a planilha
+## 9. Etapas a revalidar e diferenças conhecidas
 
-Valem os valores da planilha:
+**Revalidar (a `main` mudou depois do plano):** E006 e E007 começam reconfirmando a evidência no commit `5b985c1` ou mais novo. Se a chamada de `useConfirmExit` já estiver antes dos retornos antecipados, E006 fecha como "resolvido por terceiros", com o comando do checklist e a saída como prova. E007 continua aberta: o teste criado pela PR #162 confere a ordem das chamadas no código-fonte e não renderiza a tela, que é o aceite dela (conferido em `5b985c1`). E008 segue normalmente.
+
+**Diferenças entre o texto das etapas e a planilha** (valem os valores da planilha):
 
 - E147 cita E148 como paralelizável, mas E148 depende de E147. Na planilha, E147 é paralelizável só com E138 e E141.
 - E031 e E032 citam uma à outra como paralelizáveis e tocam o mesmo arquivo (`docs/agentes/mapa-repo.md`). Na planilha não são paralelas entre si.

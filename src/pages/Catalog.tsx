@@ -30,7 +30,7 @@ import {
 import { Loader2, Search, Filter, ChevronDown } from "lucide-react";
 import type { FuseResultMatch } from "fuse.js";
 import type { Categoria, CursoComCategoria } from '@/types';
-
+import Breadcrumb from "@/components/navigation/Breadcrumb";
 const VIRTUALIZATION_THRESHOLD = 20;
 const COURSES_PER_PAGE = 12;
 
@@ -150,7 +150,9 @@ const Catalog = () => {
 
       <main id="main-content" className="container mx-auto px-4 py-8">
         <CatalogHero coursesCount={courses.length} categoriesCount={categories.length} />
-
+        <div className="px-4 pt-4">
+          <Breadcrumb customItems={[{ label: "Início", href: "/dashboard" }, { label: "Catálogo" }]} />
+        </div>
         {/* Search and Filters */}
         <div className="mb-8 space-y-4">
           <div className="flex flex-col sm:flex-row gap-3">

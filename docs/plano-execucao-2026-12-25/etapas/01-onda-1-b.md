@@ -34,7 +34,8 @@
 - **Checklist de conclusão:**
   - [ ] `docs/runbooks/girar-chaves.md` mergeado, com mapa de uso (nomes) e ordem de troca e de volta
   - [ ] `rg -n "eyJ|sb_secret_" docs/runbooks` → 0 ocorrências
-  - [ ] Janela aprovada registrada (quem/quando)
+  - [ ] Estado anterior registrado no runbook: nomes das chaves em uso hoje e onde cada uma está, sem valores
+  - [ ] Aprovação humana registrada (quem/quando) para a janela de troca
 - **Evidência a anexar:** link da PR e registro da janela.
 - **Rollback:** reverter a PR.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.
@@ -113,6 +114,7 @@
 - **Arquivos/objetos esperados:** secrets das edges (`RESEND_API_KEY`, `MAIL_FROM`); DNS do domínio
 - **Checklist de conclusão:**
   - [ ] Aprovação humana registrada (quem/quando), com o custo do provedor aceito
+  - [ ] Estado anterior registrado: nomes dos secrets das edges e remetente em uso antes da mudança
   - [ ] Domínio com estado "verificado" no provedor (captura)
   - [ ] Lista de secrets das edges contém `RESEND_API_KEY` e `MAIL_FROM` (nomes)
   - [ ] Inventário atualizado: AT-NA-5 → resolvido (E005, E021)

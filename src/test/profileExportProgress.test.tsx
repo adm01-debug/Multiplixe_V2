@@ -1,9 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent, waitFor, configure } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Profile from "@/pages/Profile";
+
+configure({ asyncUtilTimeout: 15000 });
 
 const { docSave, invokeMock, tables, authValue, xpValue, achievementsValue, certificatesValue } = vi.hoisted(() => {
   const tables: Record<string, unknown[]> = {

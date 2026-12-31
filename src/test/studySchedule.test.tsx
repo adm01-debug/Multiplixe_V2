@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { render, screen, waitFor, fireEvent, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { format, setDate, startOfMonth } from "date-fns";
+import { addDays, format, setDate, startOfMonth } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -123,6 +123,8 @@ describe("StudyCalendar", () => {
 
 describe("StudySchedulePanel", () => {
   it("mostra estado vazio e cria um bloco de estudo com data, hora e duração", async () => {
+    const futureDate = format(addDays(new Date(), 1), "yyyy-MM-dd");
+    const futureLabel = format(addDays(new Date(), 1), "dd 'de' MMMM", { locale: ptBR });
     renderPanel();
 
     expect(await screen.findByText(/Nenhum bloco de estudo agendado/)).toBeTruthy();
@@ -131,7 +133,7 @@ describe("StudySchedulePanel", () => {
     const dialog = await screen.findByRole("dialog");
 
     fireEvent.change(within(dialog).getByLabelText("Data"), {
-      target: { value: "2026-12-01" },
+      target: { value: futureDate },
     });
     fireEvent.change(within(dialog).getByLabelText("Hora (opcional)"), {
       target: { value: "19:30" },
@@ -142,13 +144,13 @@ describe("StudySchedulePanel", () => {
     expect(hoisted.insert.mock.calls[0][0]).toMatchObject({
       user_id: "user-1",
       course_id: null,
-      scheduled_date: "2026-12-01",
+      scheduled_date: futureDate,
       scheduled_time: "19:30:00",
       duration_minutes: 30,
     });
 
     expect(await screen.findByText("Estudo livre")).toBeTruthy();
-    expect(screen.getByText("01 de dezembro")).toBeTruthy();
+    expect(screen.getByText(futureLabel)).toBeTruthy();
     expect(screen.getByText("19:30")).toBeTruthy();
     expect(screen.getByText("30 min")).toBeTruthy();
   });

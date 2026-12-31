@@ -162,13 +162,13 @@
 
 ### E179 — Remover as demais funções mortas do banco
 - **Rastreio:** AT-04-A4 · AT-04-C5 · INV-F-01
-- **Onda / ordem:** Onda 8 · depois de E178, E187 · paralelizável com E171, E173, E180
+- **Onda / ordem:** Onda 8 · depois de E178 · paralelizável com E171, E173, E180
 - **Objetivo de negócio:** o banco fica só com o que é usado, mais fácil de auditar.
 - **Tipo:** migration · **Risco:** R3 · **Esforço:** P · **Aprovação humana:** sim
 - **Decisão pendente:** D04
 - **Contexto mínimo (fonte):** dimensão 4, achado 4: `get_user_permissions`, `has_permission`, `get_recommended_courses` e `check_rate_limit` não têm chamador no código. `inventario/ia/INDEX.md` lista 14 funções "sem uso no código"; várias delas são chamadas por gatilho ou rotina agendada dentro do banco (⚠ confirmar na execução, uma a uma).
 - **Escopo — fazer:** 1) para cada uma das 14, procurar chamadas em gatilhos, policies, outras funções e jobs; 2) migration que remove só as sem nenhum chamador; 3) inversa; 4) marcar no inventário as que ficam, com o chamador; 5) aplicar em homologação e produção.
-- **Escopo — NÃO fazer:** remover função usada por gatilho ou job; remover `has_role`.
+- **Escopo — NÃO fazer:** remover função usada por gatilho ou job; remover `has_role`; remover `get_user_permissions` e `has_permission` antes de E187 decidir o destino das tabelas de permissão (se saírem, saem lá).
 - **Arquivos/objetos esperados:** nova migration (funções listadas na PR); geradores do inventário
 - **Checklist de conclusão:**
   - [ ] Aprovação humana registrada (quem/quando)

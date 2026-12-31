@@ -123,8 +123,6 @@ describe("StudyCalendar", () => {
 
 describe("StudySchedulePanel", () => {
   it("mostra estado vazio e cria um bloco de estudo com data, hora e duração", async () => {
-    const futureDate = format(addDays(new Date(), 1), "yyyy-MM-dd");
-    const futureLabel = format(addDays(new Date(), 1), "dd 'de' MMMM", { locale: ptBR });
     renderPanel();
 
     expect(await screen.findByText(/Nenhum bloco de estudo agendado/)).toBeTruthy();
@@ -132,8 +130,12 @@ describe("StudySchedulePanel", () => {
     fireEvent.click(screen.getByRole("button", { name: /^Agendar$/ }));
     const dialog = await screen.findByRole("dialog");
 
+    const alvo = addDays(new Date(), 2);
+    const iso = format(alvo, "yyyy-MM-dd");
+    const esperado = format(alvo, "dd 'de' MMMM", { locale: ptBR });
+
     fireEvent.change(within(dialog).getByLabelText("Data"), {
-      target: { value: futureDate },
+      target: { value: iso },
     });
     fireEvent.change(within(dialog).getByLabelText("Hora (opcional)"), {
       target: { value: "19:30" },
@@ -144,13 +146,13 @@ describe("StudySchedulePanel", () => {
     expect(hoisted.insert.mock.calls[0][0]).toMatchObject({
       user_id: "user-1",
       course_id: null,
-      scheduled_date: futureDate,
+      scheduled_date: iso,
       scheduled_time: "19:30:00",
       duration_minutes: 30,
     });
 
     expect(await screen.findByText("Estudo livre")).toBeTruthy();
-    expect(screen.getByText(futureLabel)).toBeTruthy();
+    expect(screen.getByText(esperado)).toBeTruthy();
     expect(screen.getByText("19:30")).toBeTruthy();
     expect(screen.getByText("30 min")).toBeTruthy();
   });

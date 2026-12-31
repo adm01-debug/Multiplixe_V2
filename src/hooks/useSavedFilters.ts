@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 
@@ -26,6 +26,13 @@ export const useSavedFilters = (entityType: string) => {
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
   const userId = user?.id ?? null;
+  const montado = useRef(true);
+
+  useEffect(() => {
+    return () => {
+      montado.current = false;
+    };
+  }, []);
 
   const recarregar = useCallback(async () => {
     if (!userId) {
@@ -34,6 +41,7 @@ export const useSavedFilters = (entityType: string) => {
       return;
     }
 
+    if (!montado.current) return;
     setCarregando(true);
     const { data } = await supabase
       .from("saved_filters")
@@ -41,6 +49,8 @@ export const useSavedFilters = (entityType: string) => {
       .eq("entity_type", entityType)
       .order("is_default", { ascending: false })
       .order("created_at", { ascending: true });
+
+    if (!montado.current) return;
 
     setFiltros((data ?? []) as unknown as FiltroSalvo[]);
     setCarregando(false);
@@ -58,11 +68,12 @@ export const useSavedFilters = (entityType: string) => {
       if (!name) return { error: "Dê um nome ao filtro" };
       if (name.length > 60) return { error: "O nome do filtro pode ter no máximo 60 caracteres" };
 
+      if (!montado.current) return { error: null };
       setSalvando(true);
       const { error } = await supabase
         .from("saved_filters")
         .insert({ user_id: userId, entity_type: entityType, name, filters });
-      setSalvando(false);
+      if (montado.current) setSalvando(false);
 
       if (error) {
         return { error: error.code === "23505" ? "Você já tem um filtro com esse nome" : error.message };
@@ -78,7 +89,9 @@ export const useSavedFilters = (entityType: string) => {
     const { error } = await supabase.from("saved_filters").delete().eq("id", id);
     if (error) return { error: error.message };
 
-    setFiltros((anteriores) => anteriores.filter((filtro) => filtro.id !== id));
+    if (montado.current) {
+      setFiltros((anteriores) => anteriores.filter((filtro) => filtro.id !== id));
+    }
     return { error: null };
   }, []);
 

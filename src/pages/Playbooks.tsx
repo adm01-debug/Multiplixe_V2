@@ -14,6 +14,8 @@ import EmptyState from '@/components/SimpleEmptyState';
 import DynamicSEO from '@/components/seo/DynamicSEO';
 import { SITE_URL } from '@/lib/constants';
 
+import Breadcrumb from "@/components/navigation/Breadcrumb";
+
 const Playbooks = () => {
   const navigate = useNavigate();
     const { data: playbooks = [], isLoading } = usePlaybooks();
@@ -50,6 +52,7 @@ const Playbooks = () => {
     >
         <div className="relative max-w-2xl">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+      <Breadcrumb customItems={[{ label: "Início", href: "/dashboard" }, { label: "Sales Playbooks" }]} />
           <Input aria-label="Buscar playbooks"
             placeholder="Buscar playbooks..."
             value={search}

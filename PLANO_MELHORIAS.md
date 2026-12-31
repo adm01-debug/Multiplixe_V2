@@ -4,6 +4,8 @@
 
 *Análise exaustiva realizada em: 27/12/2024*
 
+> **Nota atual:** 3,8 de 10, medida em 31/12/2026. O plano que vale é o de [docs/AUDITORIA_TECNICA.md](docs/AUDITORIA_TECNICA.md); o "10/10" abaixo é histórico e não tinha medição.
+
 ---
 
 ## ✅ ROADMAP 23/23 CONCLUÍDO — 18/04/2026

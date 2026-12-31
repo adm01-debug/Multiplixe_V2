@@ -17,7 +17,15 @@ const routeLabels: Record<string, string> = {
   "auth": "Autenticação",
   "seguranca": "Segurança",
   "verificar-certificado": "Verificar Certificado",
-};
+  "playbooks": "Playbooks",
+  "playbook": "Playbook",
+  "biblioteca-videos": "Biblioteca de Vídeos",
+  "flashcards": "Flashcards",
+  "mentoria": "Mentoria",
+  "loja": "Loja",
+  "avaliacoes": "Avaliações",
+  "avaliacao": "Avaliação",
+  "onboarding": "Onboarding",};
 
 interface BreadcrumbProps {
   customItems?: { label: string; href?: string }[];

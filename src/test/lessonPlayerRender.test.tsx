@@ -95,7 +95,6 @@ vi.mock("framer-motion", () => {
 
 vi.mock("@/hooks/useAuth", () => ({
   useAuth: () => hoisted.auth.atual,
-  }),
 }));
 vi.mock("@/hooks/useConfetti", () => ({ useConfetti: () => ({ fireLessonComplete: vi.fn(), fireCourseComplete: vi.fn() }) }));
 vi.mock("@/hooks/useUserXP", () => ({ useUserXP: () => ({ addXP: vi.fn(), refetch: vi.fn(), xp: 0, level: 1 }) }));

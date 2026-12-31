@@ -224,3 +224,16 @@ GOTCHA adicional: nunca passar JS com aspas/parenteses dentro de bash -c "..." n
 - Registro de progresso anterior: PR #163 (ce2fafc).
 - Proximas etapas do plano: E008 (Vercel) BLOQUEADA por D01 (teto de gasto);
   E009 depende de E008.
+
+========================================================================
+2026-12-31 — E008 e E009 registradas como BLOQUEADAS (aguardam decisao do dono)
+========================================================================
+- E008 (religar o projeto na Vercel e publicar a main): BLOQUEADA por D01 — o dono informou que o
+  projeto esta pausado na Vercel por contencao de gastos e que a reativacao ocorre depois.
+  Aceite pendente: deploy READY no commit de origin/main e GET / devolvendo HTTP 200.
+- E009 (conferir login, catalogo, aula e quiz em producao): BLOQUEADA por dependencia de E008/D01 —
+  a conferencia em producao exige o site no ar.
+- Nada da implementacao fica parado por isso: as frentes de codigo sem dependencia de deploy seguem
+  normalmente.
+- Achado registrado (acao no 2 da auditoria): nenhum workflow roda os 105 testes de src/test/;
+  o CI atual aprova sem executar teste (area de workflow = regra 8, PR fica aberta para o dono).

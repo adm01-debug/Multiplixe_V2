@@ -1862,7 +1862,7 @@
   {
    "arquivo": "src/components/navigation/Breadcrumb.tsx",
    "exports": [],
-   "linhas": 116,
+   "linhas": 124,
    "hooks": [
     "useLocation"
    ],

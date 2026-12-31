@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "76e55821bbfbb616135ac0d7172db1d0f0e91df6",
-  "branch": "main",
-  "data_commit": "2026-12-30T20:58:47-03:00",
+  "commit": "64a168f830533ca4d1db46beb170b5e91461de73",
+  "branch": "claude/feat-breadcrumb-rotas-261231-2359",
+  "data_commit": "2026-12-30T22:07:57-03:00",
   "ultimos_commits": [
+   "64a168f feat(breadcrumb): cobre as rotas de playbooks, loja, avaliacoes e onboarding",
    "76e5582 fix(push): chave publica lida do cofre e fila so de quem tem aparelho (#147)",
    "5a40091 feat(curso): exibe breadcrumb na pagina do curso (#158)",
    "98bca51 chore(registro): registra PRs #153-#156 no progresso (#157)",
@@ -14,8 +15,7 @@
    "49fe47a docs(plano): marca INT-002 como concluido e registra o merge da PR #153 (#154)",
    "d165bda feat: agendamento de estudo com link do Google Agenda e .ics (INT-002) (#153)",
    "b97133b docs(progresso): registra merge da guarda de saida da aula e o estado da PR #147 (#152)",
-   "66c9dfd feat(lesson): confirma saida da aula tambem pelo botao concluir curso (#151)",
-   "0ff0b05 docs(progresso): registra encerramento da auditoria de worktrees (#150)"
+   "66c9dfd feat(lesson): confirma saida da aula tambem pelo botao concluir curso (#151)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -24,23 +24,23 @@
    },
    {
     "arquivo": "inventario/estado/schema-declarado.json",
-    "mudancas": 35
+    "mudancas": 36
+   },
+   {
+    "arquivo": "inventario/ia/baseline.json",
+    "mudancas": 28
+   },
+   {
+    "arquivo": "inventario/ia/INDEX.md",
+    "mudancas": 28
+   },
+   {
+    "arquivo": "inventario/ia/manifest.json",
+    "mudancas": 28
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 28
-   },
-   {
-    "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 27
-   },
-   {
-    "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 27
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -72,7 +72,7 @@
    },
    {
     "arquivo": "inventario/estado/edges.json",
-    "mudancas": 10
+    "mudancas": 11
    },
    {
     "arquivo": "src/pages/Profile.tsx",
@@ -103,7 +103,7 @@
  "contagens": {
   "arquivos": 676,
   "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 77000,
+  "linhas_de_codigo": 77008,
   "componentes": 250,
   "hooks": 148,
   "paginas": 28,

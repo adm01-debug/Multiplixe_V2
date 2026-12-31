@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
@@ -28,21 +28,28 @@ export const useStreaks = () => {
   const [userStreak, setUserStreak] = useState<UserStreak | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const montado = useRef(true);
+  useEffect(() => () => { montado.current = false; }, []);
 
   const fetchStreak = useCallback(async () => {
     if (!user) {
-      setUserStreak(null);
-      setLoading(false);
+      if (montado.current) {
+        setUserStreak(null);
+        setLoading(false);
+      }
       return;
     }
 
     try {
+      if (!montado.current) return;
       setLoading(true);
       const { data, error: fetchError } = await supabase
         .from('user_streaks')
         .select('*')
         .eq('user_id', user.id)
         .maybeSingle();
+
+      if (!montado.current) return;
 
       if (fetchError) {
         setError(fetchError.message);
@@ -51,9 +58,9 @@ export const useStreaks = () => {
 
       setUserStreak(data);
     } catch {
-      setError('Failed to fetch streak data');
+      if (montado.current) setError('Failed to fetch streak data');
     } finally {
-      setLoading(false);
+      if (montado.current) setLoading(false);
     }
   }, [user]);
 

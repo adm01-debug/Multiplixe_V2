@@ -40,6 +40,7 @@ const hoisted = vi.hoisted(() => {
   };
 
   return {
+    leituras: [] as boolean[],
     auth: {
       atual: {
         user: { id: "u1" } as { id: string } | null,
@@ -99,7 +100,7 @@ vi.mock("framer-motion", () => {
 });
 
 vi.mock("@/hooks/useAuth", () => ({
-  useAuth: () => hoisted.auth.atual,
+  useAuth: () => { hoisted.leituras.push(hoisted.auth.atual.loading); return hoisted.auth.atual; },
 }));
 vi.mock("@/hooks/useConfetti", () => ({ useConfetti: () => ({ fireLessonComplete: vi.fn(), fireCourseComplete: vi.fn() }) }));
 vi.mock("@/hooks/useUserXP", () => ({ useUserXP: () => ({ addXP: vi.fn(), refetch: vi.fn(), xp: 0, level: 1 }) }));
@@ -199,10 +200,10 @@ describe("LessonPlayer — montagem da tela de aula", () => {
         await screen.findAllByText(/Aula Um de Teste|Curso de Teste/i, undefined, { timeout: 5000 });
         expect(erros.join("\n")).not.toMatch(/Rendered more hooks/i);
       } finally {
+        console.warn("DIAG leituras:", JSON.stringify(hoisted.leituras), "from:", JSON.stringify(hoisted.from.mock.calls.map((c: unknown[]) => c[0])), "erros:", erros.join(" | "));
         spy.mockRestore();
         hoisted.auth.atual = { user: { id: "u1" }, loading: false };
       }
     }, 15000);
   });
 });
-

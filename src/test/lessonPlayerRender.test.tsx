@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter, Routes, Route } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -170,12 +170,15 @@ describe("LessonPlayer — montagem da tela de aula", () => {
     const destinos = navigateMock.mock.calls.map((c) => String(c[0]));
     expect(destinos).not.toContain("/auth");
   });
-  it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", () => {
-    const tela = () => {
+    it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", async () => {
+      const erros = [];
+      const spy = vi.spyOn(console, "error").mockImplementation((...a) => {
+        erros.push(a.map((x) => String(x)).join(" "));
+      });
       const client = new QueryClient({
         defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
       });
-      return (
+      const tela = () => (
         <QueryClientProvider client={client}>
           <TooltipProvider>
             <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
@@ -186,10 +189,14 @@ describe("LessonPlayer — montagem da tela de aula", () => {
           </TooltipProvider>
         </QueryClientProvider>
       );
-    };
-    hoisted.auth.atual = { user: null, loading: true };
-    const { rerender } = render(tela());
-    hoisted.auth.atual = { user: { id: "u1" }, loading: false };
-    expect(() => rerender(tela())).not.toThrow();
-  }, 15000);
+      hoisted.auth.atual = { user: null, loading: true };
+      const { rerender } = render(tela());
+      hoisted.auth.atual = { user: { id: "u1" }, loading: false };
+      rerender(tela());
+      await waitFor(
+        () => expect(erros.join("\n")).not.toMatch(/Rendered more hooks/),
+        { timeout: 5000 },
+      );
+      spy.mockRestore();
+    }, 15000);
 });

@@ -82,6 +82,13 @@ vi.mock("framer-motion", () => {
   return {
     motion: new Proxy({}, { get: (_t, tag: string) => criar(tag) }),
     AnimatePresence: ({ children }: { children?: React.ReactNode }) => <>{children}</>,
+    useScroll: () => ({ scrollY: { get: () => 0, set: () => {}, on: () => () => {}, off: () => {} }, scrollYProgress: { get: () => 0, on: () => () => {} } }),
+    useMotionValue: (v: number) => ({ get: () => v, set: () => {}, on: () => () => {} }),
+    useTransform: () => ({ get: () => 0, set: () => {}, on: () => () => {} }),
+    useSpring: () => ({ get: () => 0, set: () => {}, on: () => () => {} }),
+    useMotionValueEvent: () => {},
+    useInView: () => true,
+    useAnimation: () => ({ start: () => Promise.resolve(), stop: () => {}, set: () => {} }),
   };
 });
 

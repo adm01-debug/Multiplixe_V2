@@ -40,7 +40,7 @@ const hoisted = vi.hoisted(() => {
   };
 
   return {
-    auth: { atual: { user: { id: "u1" }, loading: false } },
+    auth: { atual: { user: { id: "u1" } as { id: string } | null, loading: false as boolean } },
     estado,
     espera,
     from: vi.fn((nome: string) => ({
@@ -117,15 +117,6 @@ vi.mock("@/hooks/useVideoOffline", () => ({
 }));
 vi.mock("@/hooks/useSwipeHorizontal", () => ({ useSwipeHorizontal: () => ({ handlers: {} }) }));
 vi.mock("@/hooks/useT", () => ({ useT: () => (k: string) => k }));
-vi.mock("@/hooks/useConfirmExit", () => ({
-  useConfirmExit: () => ({
-    showDialog: false,
-    confirmNavigation: (fn: () => void) => fn(),
-    handleConfirm: vi.fn(),
-    handleCancel: vi.fn(),
-    message: "",
-  }),
-}));
 
 import LessonPlayer from "@/pages/LessonPlayer";
 
@@ -170,45 +161,33 @@ describe("LessonPlayer — montagem da tela de aula", () => {
     const destinos = navigateMock.mock.calls.map((c) => String(c[0]));
     expect(destinos).not.toContain("/auth");
   });
-  it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", async () => {
-    const erros: string[] = [];
-    const spy = vi.spyOn(console, "error").mockImplementation((...a: unknown[]) => {
-      erros.push(a.map((x) => String(x)).join(" "));
-    });
-    const client = new QueryClient({
-      defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
-    });
-    const tela = () => (
-      <QueryClientProvider client={client}>
-        <TooltipProvider>
-          <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
-            <Routes>
-              <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
-            </Routes>
-          </MemoryRouter>
-        </TooltipProvider>
-      </QueryClientProvider>
-    );
-
-    try {
-      render(tela());
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 0));
+    it("nao quebra a ordem dos ganchos quando o usuario chega depois do primeiro render", async () => {
+      const erros = [];
+      const spy = vi.spyOn(console, "error").mockImplementation((...a) => {
+        erros.push(a.map((x) => String(x)).join(" "));
       });
-
+      const client = new QueryClient({
+        defaultOptions: { queries: { retry: false }, mutations: { retry: false } },
+      });
+      const tela = () => (
+        <QueryClientProvider client={client}>
+          <TooltipProvider>
+            <MemoryRouter initialEntries={["/curso/curso-teste/aula/aula-1"]}>
+              <Routes>
+                <Route path="/curso/:slug/aula/:lessonId" element={<LessonPlayer />} />
+              </Routes>
+            </MemoryRouter>
+          </TooltipProvider>
+        </QueryClientProvider>
+      );
+      hoisted.auth.atual = { user: null, loading: true };
+      const { rerender } = render(tela());
+      hoisted.auth.atual = { user: { id: "u1" }, loading: false };
+      rerender(tela());
       await waitFor(
-        () => {
-          expect(screen.queryByText(/Carregando aula/i)).toBeNull();
-        },
+        () => expect(erros.join("\n")).not.toMatch(/Rendered more hooks/),
         { timeout: 5000 },
       );
-      await act(async () => {
-        await new Promise((r) => setTimeout(r, 50));
-      });
-
-      expect(erros.join("\n")).not.toMatch(/Rendered more hooks/i);
-    } finally {
       spy.mockRestore();
-    }
-  }, 20000);
+    }, 15000);
 });

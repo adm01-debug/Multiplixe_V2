@@ -4,8 +4,8 @@ E002,Confirmar acessos e ferramentas dos executores,Preparação,AT-NA-1;AT-NA-2
 E003,Ler as restrições do dono e fixar a regra provisória de banco,Preparação,AT-07-A2,verificação,R0,P,,E001;E002,D04,não,pendente,,,,
 E004,Tirar um retrato novo do banco de produção,Preparação,AT-NA-1;AT-04-E2;AT-08-A5;OBS-PROG-01,verificação,R0,P,E002,E005,,sim,pendente,,,,
 E005,"Registrar o estado da Vercel, dos secrets das edges e do GitHub",Preparação,AT-NA-2;AT-NA-3;AT-NA-5;AT-05-E4;AT-08-E1,verificação,R0,P,E002,E004,,sim,pendente,,,,
-E006,Corrigir o gancho chamado depois do retorno na tela de aula,Onda 1,AT-15-A1;AT-15-C1;AT-F0-01;PM-R15;UI-011,código-front,R1,P,E001,E010;E016;E020,,não,pendente,,,,
-E007,Teste que renderiza a tela de aula carregando e depois com dados,Onda 1,AT-15-C1;AT-17-A1,teste,R1,P,E006,E010;E016,,não,pendente,,,,
+E006,Corrigir o gancho chamado depois do retorno na tela de aula,Onda 1,AT-15-A1;AT-15-C1;AT-F0-01;PM-R15;UI-011,código-front,R1,P,E001,E010;E016;E020,,não,✅ concluída,copilot/expert-system,#162,sem deploy (Vercel pausado),2026-12-31
+E007,Teste que renderiza a tela de aula carregando e depois com dados,Onda 1,AT-15-C1;AT-17-A1,teste,R1,P,E006,E010;E016,,não,✅ concluída,copilot/expert-system,#164,sem deploy (Vercel pausado),2026-12-31
 E008,Religar o projeto na Vercel e publicar a `main`,Onda 1,AT-13-A1;AT-13-C1;AT-F0-01;AT-F0-02;AT-DON-1,infra,R3,P,E004;E006;E007,,D01,sim,pendente,,,,
 E009,"Conferir login, catálogo, aula e quiz em produção",Onda 1,AT-13-C1;AT-F0-02;AT-NA-3,verificação,R0,P,E008,,,não,pendente,,,,
 E010,"Obter com o dono o anexo reservado das falhas R1, R2 e R3",Onda 1,AT-R1;AT-R2;AT-R3,decisão,R0,P,,E006;E016;E020,,sim,pendente,,,,

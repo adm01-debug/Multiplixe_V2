@@ -3,20 +3,20 @@
 > Documentos antigos corrigidos, inventário reconciliado, duas conferências independentes e a entrega ao dono. Regras globais em [PLANO_200_ETAPAS.md](../PLANO_200_ETAPAS.md).
 
 ### E191 — Corrigir os status falsos nos planos antigos
-- **Rastreio:** SEC-001 · PM-R12 · PM-R13 · PM-R15 · PM-R23 · LOV-P5 · AT-07-A5
+- **Rastreio:** SEC-001 · SEC-005 · PM-R12 · PM-R13 · PM-R15 · PM-R23 · LOV-P5 · AT-07-A5
 - **Onda / ordem:** Fechamento · depois de E190 · paralelizável com E193, E195
 - **Objetivo de negócio:** quem ler os planos antigos deixa de acreditar que está "tudo concluído".
 - **Tipo:** docs · **Risco:** R0 · **Esforço:** P · **Aprovação humana:** não
 - **Decisão pendente:** nenhuma
-- **Contexto mínimo (fonte):** `PLANO_IMPLEMENTACAO_PENDENTES.md` afirma "88 implementados, 2 pendentes" e marca SEC-001 (limite de tentativas) como concluído com base em telas que não bloqueavam nada (retiradas em E026); `PLANO_MELHORIAS.md` traz o quadro "ROADMAP 23/23 CONCLUÍDO" com lembretes (órfão), telemetria (nunca gravou), confirmação de saída e "README atualizado"; `.lovable/plan.md` fala em "10/10 absoluto"; a auditoria mediu 3,8/10.
+- **Contexto mínimo (fonte):** `PLANO_IMPLEMENTACAO_PENDENTES.md` afirma "88 implementados, 2 pendentes" e marca SEC-001 (limite de tentativas) como concluído com base em telas que não bloqueavam nada (retiradas em E026) e SEC-005 (trilha de auditoria do admin) como concluído, embora qualquer logado pudesse gravar nela (fechado em E114 a E117); `PLANO_MELHORIAS.md` traz o quadro "ROADMAP 23/23 CONCLUÍDO" com lembretes (órfão), telemetria (nunca gravou), confirmação de saída e "README atualizado"; `.lovable/plan.md` fala em "10/10 absoluto"; a auditoria mediu 3,8/10.
 - **Escopo — fazer:** em cada um dos três arquivos, acrescentar no topo uma nota datada com o estado real de cada item citado e a etapa deste plano que o resolveu; corrigir a linha de status desses itens. Sem reescrever o resto.
 - **Escopo — NÃO fazer:** apagar histórico; corrigir status de item que este plano não reconferiu.
 - **Arquivos/objetos esperados:** `PLANO_IMPLEMENTACAO_PENDENTES.md`, `PLANO_MELHORIAS.md`, `.lovable/plan.md`
 - **Checklist de conclusão:**
   - [ ] `rg -n "10/10 absoluto|23/23" PLANO_MELHORIAS.md .lovable/plan.md` → cada ocorrência tem a nota de correção ao lado
-  - [ ] Status de SEC-001 e dos 4 itens do roteiro corrigidos, com a etapa de resolução
+  - [ ] Status de SEC-001, SEC-005 e dos 4 itens do roteiro corrigidos, com a etapa de resolução
   - [ ] PR mergeada na `main` (link)
-  - [ ] Inventário atualizado: SEC-001, PM-R12, PM-R13, PM-R15, PM-R23 → status corrigido (E191)
+  - [ ] Inventário atualizado: SEC-001, SEC-005, PM-R12, PM-R13, PM-R15, PM-R23 → status corrigido (E191)
 - **Evidência a anexar:** link da PR.
 - **Rollback:** reverter a PR.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.

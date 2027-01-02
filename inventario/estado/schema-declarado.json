@@ -150,7 +150,7 @@
       "indices": 1,
       "criada_em": "20251224123713_99b45a5f-e82a-4823-bd67-36e0065b3537.sql",
       "uso_no_codigo": {
-        "src": 28,
+        "src": 27,
         "edges": 2
       }
     },
@@ -349,7 +349,7 @@
       "indices": 1,
       "criada_em": "20251227184138_4ad9a23a-7ad3-416f-b230-12bd21a2f1f0.sql",
       "uso_no_codigo": {
-        "src": 14,
+        "src": 13,
         "edges": 1
       }
     },
@@ -425,7 +425,7 @@
       "indices": 7,
       "criada_em": "20251224141752_4d1be192-3452-4e9b-934d-41aba22063f6.sql",
       "uso_no_codigo": {
-        "src": 5,
+        "src": 4,
         "edges": 4
       }
     },
@@ -844,7 +844,7 @@
       "indices": 0,
       "criada_em": "20251224134827_733a96cd-fdf1-4e8b-a2aa-e3d5bcae49c9.sql",
       "uso_no_codigo": {
-        "src": 9,
+        "src": 8,
         "edges": 1
       }
     },
@@ -1120,7 +1120,7 @@
       "indices": 1,
       "criada_em": "20251224135554_5c37e348-13b9-4073-bc20-f0a7310a22d3.sql",
       "uso_no_codigo": {
-        "src": 5,
+        "src": 4,
         "edges": 1
       }
     },
@@ -1137,7 +1137,7 @@
       "indices": 0,
       "criada_em": "20251224133454_73b37239-ecc0-4196-ab6c-04a06286e0cb.sql",
       "uso_no_codigo": {
-        "src": 8,
+        "src": 7,
         "edges": 0
       }
     },
@@ -1822,7 +1822,7 @@
       "search_path": "public",
       "criada_em": "20251224141530_ba1a8f0a-00bb-480b-a50b-6a38cb5a7c3c.sql",
       "uso_no_codigo": {
-        "src": 4,
+        "src": 3,
         "edges": 0
       }
     },

@@ -3511,7 +3511,7 @@
   {
    "arquivo": "src/pages/LessonPlayer.tsx",
    "exports": [],
-   "linhas": 353,
+   "linhas": 354,
    "hooks": [
     "useAchievements",
     "useAuth",

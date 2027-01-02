@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "nos": 547,
- "arestas": 1589,
+ "nos": 550,
+ "arestas": 1594,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -2526,6 +2526,11 @@
    "src/components/accessibility/AccessibilityWidget.tsx",
    "src/components/accessibility/HighContrastToggle.tsx"
   ],
+  "src/test/hooksUnmountGuard.test.tsx": [
+   "src/hooks/useStreaks.ts",
+   "src/hooks/useUserPreferences.ts",
+   "src/hooks/useUserXP.ts"
+  ],
   "src/test/i18n.test.ts": [
    "src/lib/i18n.ts"
   ],
@@ -2547,6 +2552,11 @@
   ],
   "src/test/leagues.test.ts": [
    "src/lib/leagues.ts"
+  ],
+  "src/test/lessonPlayerGuarda.test.tsx": [],
+  "src/test/lessonPlayerRender.test.tsx": [
+   "src/components/ui/tooltip.tsx",
+   "src/pages/LessonPlayer.tsx"
   ],
   "src/test/levelSystem.test.ts": [
    "src/lib/levelSystem.ts"

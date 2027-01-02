@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadcrumb-paginas-261231-0009` · 2026-12-30T22:53:36-03:00
+Commit: `0fd81f6bea00004ee791ecae8b38a1c34b99e750` · branch `claude/chore-E071-orfaos-270102-1336` · 2027-01-02T10:55:32-03:00
 
 ## Como usar
 
@@ -21,11 +21,11 @@ Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadc
 
 | | |
 |---|---|
-| arquivos (codigo) | 676 (547) |
-| linhas de codigo | 77014 |
+| arquivos (codigo) | 704 (550) |
+| linhas de codigo | 77331 |
 | paginas / rotas | 28 / 28 |
-| componentes / hooks | 250 / 148 |
-| arquivos de teste | 104 |
+| componentes / hooks | 250 / 141 |
+| arquivos de teste | 107 |
 | edge functions | 13 |
 | tabelas / migrations | 77 / 102 |
 
@@ -38,14 +38,14 @@ Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadc
 | URL | arquivo | protegida | entradas na UI | tabelas | edges |
 |---|---|---|---|---|---|
 | `*` | src/pages/NotFound.tsx | nao | — | 0 | — |
-| `/` | src/pages/Index.tsx | nao | navegacao-no-codigo, prefetch | 35 | detect-new-device, export-user-data, generate-certificate |
-| `/admin` | src/pages/Admin.tsx | admin | navegacao-no-codigo, prefetch | 41 | admin-user-actions, approve-password-reset, detect-new-device, weekly-admin-digest |
+| `/` | src/pages/Index.tsx | nao | navegacao-no-codigo, prefetch | 34 | detect-new-device, export-user-data, generate-certificate |
+| `/admin` | src/pages/Admin.tsx | admin | navegacao-no-codigo, prefetch | 39 | admin-user-actions, approve-password-reset, detect-new-device, weekly-admin-digest |
 | `/admin/security` | src/pages/RateLimitDashboard.tsx | admin | prefetch | 5 | detect-new-device |
 | `/auth` | src/pages/Auth.tsx | nao | navegacao-no-codigo, prefetch | 1 | detect-new-device |
 | `/avaliacao/:id` | src/pages/AssessmentRunner.tsx | sim | — | 4 | detect-new-device |
 | `/avaliacoes` | src/pages/SkillAssessments.tsx | sim | atalho-teclado, command-palette, navegacao-no-codigo | 2 | detect-new-device |
 | `/biblioteca-videos` | src/pages/VideoLibrary.tsx | sim | atalho-teclado, command-palette, navegacao-no-codigo | 2 | — |
-| `/catalogo` | src/pages/Catalog.tsx | sim | atalho-teclado, command-palette, menu-mobile, navegacao-no-codigo, prefetch | 35 | detect-new-device, export-user-data, generate-certificate |
+| `/catalogo` | src/pages/Catalog.tsx | sim | atalho-teclado, command-palette, menu-mobile, navegacao-no-codigo, prefetch | 34 | detect-new-device, export-user-data, generate-certificate |
 | `/curso/:slug` | src/pages/CourseDetail.tsx | sim | — | 13 | detect-new-device |
 | `/curso/:slug/aula/:lessonId` | src/pages/LessonPlayer.tsx | sim | prefetch | 16 | detect-new-device, generate-certificate |
 | `/dashboard` | src/pages/Dashboard.tsx | sim | atalho-teclado, command-palette, menu-mobile, navegacao-no-codigo, prefetch | 40 | detect-new-device, export-user-data, generate-certificate |
@@ -61,8 +61,8 @@ Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadc
 | `/ranking` | src/pages/Leaderboard.tsx | sim | atalho-teclado, command-palette, menu-mobile, navegacao-no-codigo, prefetch | 0 | detect-new-device |
 | `/reset-password` | src/pages/ResetPassword.tsx | nao | prefetch | 0 | — |
 | `/seguranca` | src/pages/SecurityDashboard.tsx | sim | command-palette, navegacao-no-codigo, prefetch | 10 | approve-password-reset, detect-new-device |
-| `/trilha/:slug` | src/pages/LearningPathDetail.tsx | sim | — | 34 | detect-new-device, export-user-data, generate-certificate |
-| `/trilhas` | src/pages/LearningPaths.tsx | sim | atalho-teclado, command-palette, navegacao-no-codigo, prefetch | 34 | detect-new-device, export-user-data, generate-certificate |
+| `/trilha/:slug` | src/pages/LearningPathDetail.tsx | sim | — | 33 | detect-new-device, export-user-data, generate-certificate |
+| `/trilhas` | src/pages/LearningPaths.tsx | sim | atalho-teclado, command-palette, navegacao-no-codigo, prefetch | 33 | detect-new-device, export-user-data, generate-certificate |
 | `/usuario/:id` | src/pages/PublicProfile.tsx | nao | — | 0 | — |
 | `/verificar-certificado` | src/pages/VerifyCertificate.tsx | nao | prefetch | 1 | generate-certificate |
 
@@ -128,13 +128,13 @@ Commit: `a974e3e27a52a10db554da992cbb85f2ead325ac` · branch `claude/feat-breadc
 
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (61)
 - `inventario/estado/schema-declarado.json` (36)
-- `inventario/ia/baseline.json` (28)
-- `inventario/ia/INDEX.md` (28)
-- `inventario/ia/manifest.json` (28)
+- `inventario/ia/baseline.json` (29)
+- `inventario/ia/INDEX.md` (29)
+- `inventario/ia/manifest.json` (29)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/estado/rotas.json` (24)
-- `inventario/ia/componentes.json` (24)
-- `inventario/ia/grafo.json` (21)
+- `inventario/estado/rotas.json` (25)
+- `inventario/ia/componentes.json` (25)
+- `inventario/ia/grafo.json` (22)
 - `docs/agentes/regras-dominio.md` (20)
 
 ## Scripts npm

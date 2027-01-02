@@ -68,17 +68,17 @@ E066,Aviso automático de site fora do ar e de publicação parada,Onda 3,AT-13-
 E067,Login com Google e Microsoft: criar os apps e provar,Onda 3,INT-003;INT-002,config,R3,P,E009,E060;E064;E066,D19,sim,pendente,,,,
 E068,"Agenda de estudo: fazer aparecer o ""Lembrete do prazo""",Onda 3,INT-002;OBS-PROG-02,código-front,R1,P,E009,E060;E064;E066,,não,pendente,,,,
 E069,Verificação da Onda 3,Onda 3,AT-05-A1;AT-05-A2;AT-05-A3;AT-05-A4;INT-001;AT-06-A3;AT-13-C2,verificação,R0,P,E055;E056;E057;E059;E062;E063;E064;E065;E066;E067;E068,,,não,pendente,,,,
-E070,Listar os arquivos órfãos de hoje e classificar cada um,Onda 4,AT-12-A2;AT-12-C2;AT-BK-8,verificação,R0,P,E026;E027,E078;E079,D10,não,pendente,,,,
-E071,Lembretes inteligentes (SmartReminders): executar a decisão do dono,Onda 4,PM-R12;AT-12-A2;AT-12-C2,código-front,R1,P,E070,E072;E073;E074,D10,não,pendente,,,,
-E072,Metas semanais e estatísticas de estudo: executar a decisão do dono,Onda 4,AT-12-A2;AT-12-C2,código-front,R1,P,E070,E071;E073;E074,D10,não,pendente,,,,
-E073,Remover o diálogo de confirmação de saída que ninguém usa,Onda 4,PM-R15;AT-12-C2,código-front,R1,P,E070,E071;E072;E074,,não,pendente,,,,
-E074,Remover os ganchos de cache que ficaram pela metade,Onda 4,AT-01-E10;AT-12-C2,código-front,R1,P,E047;E070,E071;E072;E073,,não,pendente,,,,
-E075,Remover o gancho de auditoria do navegador,Onda 4,AT-03-C5;AT-12-C2,código-front,R1,P,E070,E071;E072;E073,,não,pendente,,,,
-E076,Demais órfãos de produto: remover ou justificar,Onda 4,AT-12-A2;AT-12-C2;AT-BK-8,código-front,R1,M,E071;E072;E073;E074;E075,E078;E079,,não,pendente,,,,
+E070,Listar os arquivos órfãos de hoje e classificar cada um,Onda 4,AT-12-A2;AT-12-C2;AT-BK-8,verificação,R0,P,E026;E027,E078;E079,D10,não,✅ concluída,copilot/a0f2851b,#N,sem deploy (Vercel pausado),2027-01-02
+E071,Lembretes inteligentes (SmartReminders): executar a decisão do dono,Onda 4,PM-R12;AT-12-A2;AT-12-C2,código-front,R1,P,E070,E072;E073;E074,D10,não,⛔ bloqueada — remoção de arquivo negada pelo runtime (Assisted Permissions); D10 = remover; aguarda o dono,copilot/a0f2851b,,,2027-01-02
+E072,Metas semanais e estatísticas de estudo: executar a decisão do dono,Onda 4,AT-12-A2;AT-12-C2,código-front,R1,P,E070,E071;E073;E074,D10,não,⛔ bloqueada — remoção de arquivo negada pelo runtime (Assisted Permissions); D10 = remover; aguarda o dono,copilot/a0f2851b,,,2027-01-02
+E073,Remover o diálogo de confirmação de saída que ninguém usa,Onda 4,PM-R15;AT-12-C2,código-front,R1,P,E070,E071;E072;E074,,não,⛔ bloqueada — remoção de arquivo negada pelo runtime (Assisted Permissions); aguarda o dono,copilot/a0f2851b,,,2027-01-02
+E074,Remover os ganchos de cache que ficaram pela metade,Onda 4,AT-01-E10;AT-12-C2,código-front,R1,P,E047;E070,E071;E072;E073,,não,"✅ concluída (7 hooks retirados; tsc mantém 6 erros herdados do main, 0 novos; deploy não confirmado — D01)",copilot/a0f2851b,#N,sem deploy (Vercel pausado),2027-01-02
+E075,Remover o gancho de auditoria do navegador,Onda 4,AT-03-C5;AT-12-C2,código-front,R1,P,E070,E071;E072;E073,,não,⛔ bloqueada — remoção de arquivo negada pelo runtime (Assisted Permissions); aguarda o dono,copilot/a0f2851b,,,2027-01-02
+E076,Demais órfãos de produto: remover ou justificar,Onda 4,AT-12-A2;AT-12-C2;AT-BK-8,código-front,R1,M,E071;E072;E073;E074;E075,E078;E079,,não,⛔ bloqueada — remoção de 10 arquivos negada pelo runtime (Assisted Permissions); aguarda o dono,copilot/a0f2851b,,,2027-01-02
 E077,Guarda no CI: arquivo sem uso reprova a PR,Onda 4,AT-12-C2,ci,R1,P,E076,E078;E079,,não,pendente,,,,
-E078,Função `cleanup-security-logs`: remover a cópia que ninguém chama,Onda 4,INV-E-01,edge,R3,P,E004;E018,E070;E076;E077,D20,sim,pendente,,,,
-E079,Função `send-security-alert`: remover ou restringir,Onda 4,INV-E-03;AT-16-A7;AT-16-C7,edge,R3,P,E004;E018,E070;E076;E077,D20,sim,pendente,,,,
-E080,Verificação da Onda 4,Onda 4,AT-12-A2;AT-12-C2;PM-R12;INV-E-01;INV-E-03,verificação,R0,P,E077;E078;E079,,,não,pendente,,,,
+E078,Função `cleanup-security-logs`: remover a cópia que ninguém chama,Onda 4,INV-E-01,edge,R3,P,E004;E018,E070;E076;E077,D20,sim,"⛔ bloqueada — remoção de arquivo negada pelo runtime; regra 8 (D20, aprovação humana)",copilot/a0f2851b,,,2027-01-02
+E079,Função `send-security-alert`: remover ou restringir,Onda 4,INV-E-03;AT-16-A7;AT-16-C7,edge,R3,P,E004;E018,E070;E076;E077,D20,sim,"⛔ bloqueada — remoção de arquivo negada pelo runtime; regra 8 (D20, aprovação humana)",copilot/a0f2851b,,,2027-01-02
+E080,Verificação da Onda 4,Onda 4,AT-12-A2;AT-12-C2;PM-R12;INV-E-01;INV-E-03,verificação,R0,P,E077;E078;E079,,,não,⛔ bloqueada — aguarda E071/E072/E073/E075/E076/E078/E079 e D01 (Vercel pausado); verificação parcial registrada,copilot/a0f2851b,,,2027-01-02
 E081,Criar o projeto de homologação com dados fictícios,Onda 5,AT-08-A2;AT-08-C2;AT-F0-05;AT-DON-5,infra,R3,M,E033,E083;E086,D05,sim,pendente,,,,
 E082,Prévias e desenvolvimento apontam para homologação,Onda 5,AT-08-A2;AT-08-C2;AT-F0-05,config,R3,P,E081,E083;E086,D05,sim,pendente,,,,
 E083,Linha de base das migrations: o banco volta a nascer do repositório,Onda 5,AT-04-A1;AT-04-C1;AT-08-A3;AT-08-C3,migration,R3,G,E004;E064,E081;E082;E086,D04,sim,pendente,,,,

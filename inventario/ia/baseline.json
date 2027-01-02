@@ -2,20 +2,20 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "a974e3e27a52a10db554da992cbb85f2ead325ac",
-  "branch": "claude/feat-breadcrumb-paginas-261231-0009",
-  "data_commit": "2026-12-30T22:53:36-03:00",
+  "commit": "0fd81f6bea00004ee791ecae8b38a1c34b99e750",
+  "branch": "claude/chore-E071-orfaos-270102-1336",
+  "data_commit": "2027-01-02T10:55:32-03:00",
   "ultimos_commits": [
-   "a974e3e feat(breadcrumb): cobre as 9 rotas restantes no Breadcrumb (#159)",
-   "76e5582 fix(push): chave publica lida do cofre e fila so de quem tem aparelho (#147)",
-   "5a40091 feat(curso): exibe breadcrumb na pagina do curso (#158)",
-   "98bca51 chore(registro): registra PRs #153-#156 no progresso (#157)",
-   "35db34b chore(inventario): ignorar scripts na varredura do contexto de IA (#156)",
-   "9178390 fix: corrige rotas do sitemap, host do robots.txt e doc de trilha (#155)",
-   "49fe47a docs(plano): marca INT-002 como concluido e registra o merge da PR #153 (#154)",
-   "d165bda feat: agendamento de estudo com link do Google Agenda e .ics (INT-002) (#153)",
-   "b97133b docs(progresso): registra merge da guarda de saida da aula e o estado da PR #147 (#152)",
-   "66c9dfd feat(lesson): confirma saida da aula tambem pelo botao concluir curso (#151)"
+   "0fd81f6 chore(ci): rodar a suíte Vitest no CI e corrigir os 2 testes quebrados (#167)",
+   "36390d0 chore(test): eleva testTimeout do Vitest para 30s (#170)",
+   "83d4978 fix(hooks): evita atualização de estado após desmontagem em useStreaks, useUserXP e useUserPreferences (#169)",
+   "0b7ea5f fix: evita setState após desmontagem em useSavedFilters e usa data dinâmica no teste de agenda (#168)",
+   "84ba18b chore(plano): registra E008 e E009 como bloqueadas por D01 (#166)",
+   "0a0e6dd chore: registra E006 e E007 como concluidas no plano e no progresso (#165)",
+   "5cede85 test(E007): teste que impede a volta do defeito dos hooks na tela de aula (#164)",
+   "ce2fafc docs: plano de execução em 200 etapas (docs/plano-execucao-2026-12-25) (#163)",
+   "5b985c1 fix: move guarda de saida para antes dos retornos antecipados na tela de aula (#162)",
+   "b92a7a9 docs: auditoria técnica com nota medida e plano em 3 ondas (#161)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -28,15 +28,15 @@
    },
    {
     "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 28
+    "mudancas": 29
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -44,15 +44,15 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "inventario/ia/componentes.json",
-    "mudancas": 24
+    "mudancas": 25
    },
    {
     "arquivo": "inventario/ia/grafo.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "docs/agentes/regras-dominio.md",
@@ -79,19 +79,19 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/agentes/lovable-vercel.md",
-    "mudancas": 8
-   },
-   {
     "arquivo": "progress.txt",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/Catalog.tsx",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/LessonPlayer.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "docs/agentes/lovable-vercel.md",
     "mudancas": 8
    },
    {
@@ -101,13 +101,13 @@
   ]
  },
  "contagens": {
-  "arquivos": 676,
-  "arquivos_de_codigo": 547,
-  "linhas_de_codigo": 77014,
+  "arquivos": 704,
+  "arquivos_de_codigo": 550,
+  "linhas_de_codigo": 77331,
   "componentes": 250,
-  "hooks": 148,
+  "hooks": 141,
   "paginas": 28,
-  "testes": 104,
+  "testes": 107,
   "edge_functions": 13,
   "rotas": 28,
   "tabelas": 77,
@@ -124,7 +124,9 @@
   "bun.lock": 1,
   "bun.lockb": 1,
   "components.json": 1,
+  "docs/AUDITORIA_TECNICA.md": 1,
   "docs/agentes": 5,
+  "docs/plano-execucao-2026-12-25": 24,
   "eslint.config.js": 1,
   "index.html": 1,
   "package-lock.json": 1,
@@ -139,7 +141,7 @@
   "src/lib": 39,
   "src/main.tsx": 1,
   "src/pages": 28,
-  "src/test": 104,
+  "src/test": 107,
   "src/types": 1,
   "src/vite-env.d.ts": 1,
   "supabase/config.toml": 1,
@@ -244,7 +246,7 @@
   },
   {
    "arquivo": "src/pages/LessonPlayer.tsx",
-   "linhas": 353
+   "linhas": 354
   },
   {
    "arquivo": "src/components/onboarding/OnboardingTutorial.tsx",
@@ -311,7 +313,7 @@
  "alertas": {
   "componentes_orfaos": 24,
   "componentes_com_nome_duplicado": 3,
-  "hooks_sem_uso": 21,
+  "hooks_sem_uso": 14,
   "ciclos_de_import": 0,
   "problemas_de_rota": 0,
   "edges_sem_chamador": 3,

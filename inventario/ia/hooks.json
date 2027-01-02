@@ -1,27 +1,20 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "total": 148,
+ "total": 141,
  "sem_uso": [
   "useAuditLog",
-  "useCourseDetail",
   "useCourseNotes",
   "useDebouncedCallback",
   "useFuzzySearchWithScore",
-  "useLeaderboardCached",
-  "useLearningPathDetail",
   "useLiveAnnouncer",
   "useMemoizedSelector",
-  "useNotificationsCached",
   "usePlatformComparison",
   "usePrefetch",
   "useReducedMotion",
   "useStableCallback",
   "useStableMemo",
   "useThrottledCallback",
-  "useUserAchievementsCached",
-  "useUserStreakCached",
-  "useUserXPCached",
   "useVideoKeyboard",
   "useVideoShortcuts"
  ],
@@ -38,7 +31,6 @@
   "useAvatarUpload",
   "useCategories",
   "useCategoryLeaderboard",
-  "useCourseDetail",
   "useCourses",
   "useDailyChallenges",
   "useDebouncedCallback",
@@ -58,16 +50,13 @@
   "useInfiniteScroll",
   "useIsMobile",
   "useLeaderboard",
-  "useLeaderboardCached",
   "useLeague",
-  "useLearningPathDetail",
   "useLearningPaths",
   "useLearningPathsList",
   "useLevelUp",
   "useMFA",
   "useMemoizedSelector",
   "useNotifications",
-  "useNotificationsCached",
   "useOnboardingTutorial",
   "useOnlineStatus",
   "useOptionalAuth",
@@ -94,19 +83,14 @@
   "useStableCallback",
   "useStableMemo",
   "useStoreItems",
-  "useStreaks",
   "useStudyCalendar",
   "useStudySchedule",
   "useThrottledCallback",
   "useToggleFlashcard",
   "useToggleStoreItem",
   "useUpdatePlatformSettings",
-  "useUserAchievementsCached",
   "useUserLearningPathProgressCached",
   "useUserSessions",
-  "useUserStreakCached",
-  "useUserXP",
-  "useUserXPCached",
   "useVideoKeyboard",
   "useVideoOffline",
   "useVideoShortcuts",
@@ -431,20 +415,14 @@
   },
   "useCategories": {
    "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
+   "linhas": 92,
    "tabelas": [
     "categories",
     "courses",
     "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
+    "user_learning_path_progress"
    ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
+   "rpcs": [],
    "edges": [],
    "usado_por": [
     "src/pages/Catalog.tsx"
@@ -514,26 +492,6 @@
    ],
    "coberto_por_teste": true
   },
-  "useCourseDetail": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useCourseNotes": {
    "arquivo": "src/hooks/useNotes.ts",
    "linhas": 158,
@@ -547,20 +505,14 @@
   },
   "useCourses": {
    "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
+   "linhas": 92,
    "tabelas": [
     "categories",
     "courses",
     "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
+    "user_learning_path_progress"
    ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
+   "rpcs": [],
    "edges": [],
    "usado_por": [
     "src/components/admin/AdminFlashcardsTab.tsx",
@@ -1016,26 +968,6 @@
    ],
    "coberto_por_teste": false
   },
-  "useLeaderboardCached": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useLeague": {
    "arquivo": "src/hooks/useLeague.ts",
    "linhas": 93,
@@ -1048,26 +980,6 @@
    "usado_por": [
     "src/components/leaderboard/LeaguePanel.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "useLearningPathDetail": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
    "coberto_por_teste": false
   },
   "useLearningPaths": {
@@ -1090,20 +1002,14 @@
   },
   "useLearningPathsList": {
    "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
+   "linhas": 92,
    "tabelas": [
     "categories",
     "courses",
     "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
+    "user_learning_path_progress"
    ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
+   "rpcs": [],
    "edges": [],
    "usado_por": [
     "src/pages/LearningPaths.tsx"
@@ -1233,26 +1139,6 @@
    "usado_por": [
     "src/components/NotificationBell.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "useNotificationsCached": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
    "coberto_por_teste": false
   },
   "useOnboardingTutorial": {
@@ -1811,7 +1697,7 @@
   },
   "useSavedFilters": {
    "arquivo": "src/hooks/useSavedFilters.ts",
-   "linhas": 86,
+   "linhas": 99,
    "tabelas": [
     "saved_filters"
    ],
@@ -1926,7 +1812,7 @@
   },
   "useStreaks": {
    "arquivo": "src/hooks/useStreaks.ts",
-   "linhas": 132,
+   "linhas": 139,
    "tabelas": [
     "user_streaks"
    ],
@@ -1938,7 +1824,7 @@
     "src/pages/Dashboard.tsx",
     "src/pages/LessonPlayer.tsx"
    ],
-   "coberto_por_teste": false
+   "coberto_por_teste": true
   },
   "useStudyCalendar": {
    "arquivo": "src/hooks/useStudyCalendar.ts",
@@ -2182,26 +2068,6 @@
    ],
    "coberto_por_teste": true
   },
-  "useUserAchievementsCached": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useUserAssessmentResults": {
    "arquivo": "src/hooks/useSkillAssessments.ts",
    "linhas": 148,
@@ -2220,20 +2086,14 @@
   },
   "useUserLearningPathProgressCached": {
    "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
+   "linhas": 92,
    "tabelas": [
     "categories",
     "courses",
     "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
+    "user_learning_path_progress"
    ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
+   "rpcs": [],
    "edges": [],
    "usado_por": [
     "src/pages/LearningPaths.tsx"
@@ -2242,7 +2102,7 @@
   },
   "useUserPreferences": {
    "arquivo": "src/hooks/useUserPreferences.ts",
-   "linhas": 149,
+   "linhas": 151,
    "tabelas": [
     "profiles"
    ],
@@ -2267,29 +2127,9 @@
    ],
    "coberto_por_teste": false
   },
-  "useUserStreakCached": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useUserXP": {
    "arquivo": "src/hooks/useUserXP.ts",
-   "linhas": 112,
+   "linhas": 119,
    "tabelas": [
     "user_xp"
    ],
@@ -2306,27 +2146,7 @@
     "src/pages/LessonPlayer.tsx",
     "src/pages/Profile.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "useUserXPCached": {
-   "arquivo": "src/hooks/useCachedQuery.ts",
-   "linhas": 236,
-   "tabelas": [
-    "categories",
-    "courses",
-    "learning_paths",
-    "notifications",
-    "user_achievements",
-    "user_learning_path_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "rpcs": [
-    "get_leaderboard"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
+   "coberto_por_teste": true
   },
   "useVideoKeyboard": {
    "arquivo": "src/hooks/useVideoKeyboard.ts",

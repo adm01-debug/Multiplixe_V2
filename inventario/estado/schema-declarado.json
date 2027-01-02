@@ -102,7 +102,7 @@
       "indices": 0,
       "criada_em": "20251224143442_e5427263-43c5-4e32-9ddf-498b0bab8632.sql",
       "uso_no_codigo": {
-        "src": 3,
+        "src": 2,
         "edges": 1
       }
     },
@@ -844,7 +844,7 @@
       "indices": 0,
       "criada_em": "20251224134827_733a96cd-fdf1-4e8b-a2aa-e3d5bcae49c9.sql",
       "uso_no_codigo": {
-        "src": 8,
+        "src": 7,
         "edges": 1
       }
     },
@@ -875,7 +875,7 @@
       "indices": 3,
       "criada_em": "20251224123713_99b45a5f-e82a-4823-bd67-36e0065b3537.sql",
       "uso_no_codigo": {
-        "src": 16,
+        "src": 13,
         "edges": 3
       }
     },
@@ -983,7 +983,7 @@
       "indices": 1,
       "criada_em": "20251224124233_69bd4579-c04e-42bf-b0b6-a2dbee94cd0b.sql",
       "uso_no_codigo": {
-        "src": 14,
+        "src": 12,
         "edges": 1
       }
     },
@@ -1120,7 +1120,7 @@
       "indices": 1,
       "criada_em": "20251224135554_5c37e348-13b9-4073-bc20-f0a7310a22d3.sql",
       "uso_no_codigo": {
-        "src": 4,
+        "src": 2,
         "edges": 1
       }
     },
@@ -1137,7 +1137,7 @@
       "indices": 0,
       "criada_em": "20251224133454_73b37239-ecc0-4196-ab6c-04a06286e0cb.sql",
       "uso_no_codigo": {
-        "src": 7,
+        "src": 4,
         "edges": 0
       }
     },
@@ -1154,7 +1154,7 @@
       "indices": 2,
       "criada_em": "20251224142421_1ba36b19-9f29-4c42-885d-6097ba869c5a.sql",
       "uso_no_codigo": {
-        "src": 2,
+        "src": 1,
         "edges": 1
       }
     },
@@ -1275,7 +1275,7 @@
       "search_path": "public",
       "criada_em": "20261128203000_add_user_xp_precisao.sql",
       "uso_no_codigo": {
-        "src": 2,
+        "src": 1,
         "edges": 0
       }
     },
@@ -1600,7 +1600,7 @@
       "search_path": "public",
       "criada_em": "20251231120511_bf27f23f-7641-4168-b524-6a00ddbbad8d.sql",
       "uso_no_codigo": {
-        "src": 2,
+        "src": 1,
         "edges": 0
       }
     },

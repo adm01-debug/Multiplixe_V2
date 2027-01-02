@@ -1,22 +1,13 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "total": 141,
+ "total": 132,
  "sem_uso": [
-  "useAuditLog",
   "useCourseNotes",
-  "useDebouncedCallback",
   "useFuzzySearchWithScore",
   "useLiveAnnouncer",
-  "useMemoizedSelector",
-  "usePlatformComparison",
   "usePrefetch",
-  "useReducedMotion",
-  "useStableCallback",
-  "useStableMemo",
-  "useThrottledCallback",
-  "useVideoKeyboard",
-  "useVideoShortcuts"
+  "useReducedMotion"
  ],
  "sem_teste": [
   "useAchievements",
@@ -26,14 +17,12 @@
   "useAdminRole",
   "useAdminStoreItems",
   "useAlternarMissao",
-  "useAuditLog",
   "useAuth",
   "useAvatarUpload",
   "useCategories",
   "useCategoryLeaderboard",
   "useCourses",
   "useDailyChallenges",
-  "useDebouncedCallback",
   "useDebouncedValue",
   "useDeleteFlashcard",
   "useDeleteStoreItem",
@@ -55,7 +44,6 @@
   "useLearningPathsList",
   "useLevelUp",
   "useMFA",
-  "useMemoizedSelector",
   "useNotifications",
   "useOnboardingTutorial",
   "useOnlineStatus",
@@ -63,7 +51,6 @@
   "usePWA",
   "usePasskeys",
   "usePerformanceComparison",
-  "usePlatformComparison",
   "usePlatformSettings",
   "usePomodoro",
   "usePowerups",
@@ -80,20 +67,15 @@
   "useSecurityAlerts",
   "useSessionRotation",
   "useSmartRecommendations",
-  "useStableCallback",
-  "useStableMemo",
   "useStoreItems",
   "useStudyCalendar",
   "useStudySchedule",
-  "useThrottledCallback",
   "useToggleFlashcard",
   "useToggleStoreItem",
   "useUpdatePlatformSettings",
   "useUserLearningPathProgressCached",
   "useUserSessions",
-  "useVideoKeyboard",
   "useVideoOffline",
-  "useVideoShortcuts",
   "useViewMode",
   "useWallet",
   "useXPHistory"
@@ -298,17 +280,6 @@
    ],
    "coberto_por_teste": true
   },
-  "useAuditLog": {
-   "arquivo": "src/hooks/useAuditLog.ts",
-   "linhas": 63,
-   "tabelas": [],
-   "rpcs": [
-    "create_audit_log"
-   ],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useAuth": {
    "arquivo": "src/hooks/useAuth.tsx",
    "linhas": 138,
@@ -332,8 +303,6 @@
     "src/components/export/ExportProgress.tsx",
     "src/components/favorites/FavoritesSection.tsx",
     "src/components/feedback/FeedbackWidget.tsx",
-    "src/components/gamification/WeeklyGoalTracker.tsx",
-    "src/components/notifications/SmartReminders.tsx",
     "src/components/onboarding/OnboardingTutorial.tsx",
     "src/components/onboarding/ProfileCompletionBar.tsx",
     "src/components/onboarding/WelcomeWizard.tsx",
@@ -342,10 +311,8 @@
     "src/components/quiz/CourseQuizModal.tsx",
     "src/components/security/MFAChallengeGate.tsx",
     "src/components/social/StudyBuddies.tsx",
-    "src/components/stats/LearningStats.tsx",
     "src/hooks/useAchievements.ts",
     "src/hooks/useAdminRole.ts",
-    "src/hooks/useAuditLog.ts",
     "src/hooks/useAvatarUpload.ts",
     "src/hooks/useDailyChallenges.ts",
     "src/hooks/useDepartmentChallenges.ts",
@@ -363,7 +330,6 @@
     "src/hooks/useOnboardingWorkflow.ts",
     "src/hooks/usePasskeys.ts",
     "src/hooks/usePerformanceComparison.ts",
-    "src/hooks/usePlatformComparison.ts",
     "src/hooks/usePlaybookComments.ts",
     "src/hooks/usePomodoro.ts",
     "src/hooks/usePowerups.ts",
@@ -536,15 +502,6 @@
    ],
    "coberto_por_teste": false
   },
-  "useDebouncedCallback": {
-   "arquivo": "src/hooks/usePerformance.ts",
-   "linhas": 108,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useDebouncedValue": {
    "arquivo": "src/hooks/useDebouncedValue.ts",
    "linhas": 35,
@@ -702,7 +659,6 @@
    ],
    "edges": [],
    "usado_por": [
-    "src/components/gamification/DepartmentRanking.tsx",
     "src/components/leaderboard/DepartmentLeaderboard.tsx",
     "src/components/profile/PersonalImpactWidget.tsx"
    ],
@@ -1070,15 +1026,6 @@
    ],
    "coberto_por_teste": false
   },
-  "useMemoizedSelector": {
-   "arquivo": "src/hooks/usePerformance.ts",
-   "linhas": 108,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useMentors": {
    "arquivo": "src/hooks/useMentorship.ts",
    "linhas": 157,
@@ -1227,18 +1174,6 @@
    "usado_por": [
     "src/components/analytics/PerformanceComparisonWidget.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "usePlatformComparison": {
-   "arquivo": "src/hooks/usePlatformComparison.ts",
-   "linhas": 127,
-   "tabelas": [
-    "user_course_progress",
-    "user_xp"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
    "coberto_por_teste": false
   },
   "usePlatformSettings": {
@@ -1775,24 +1710,6 @@
    ],
    "coberto_por_teste": false
   },
-  "useStableCallback": {
-   "arquivo": "src/hooks/usePerformance.ts",
-   "linhas": 108,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
-  "useStableMemo": {
-   "arquivo": "src/hooks/usePerformance.ts",
-   "linhas": 108,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useStoreItems": {
    "arquivo": "src/hooks/useWallet.ts",
    "linhas": 249,
@@ -1935,15 +1852,6 @@
     "src/components/admin/AdminWebhooksTab.tsx"
    ],
    "coberto_por_teste": true
-  },
-  "useThrottledCallback": {
-   "arquivo": "src/hooks/usePerformance.ts",
-   "linhas": 108,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
   },
   "useToggleFlashcard": {
    "arquivo": "src/hooks/useFlashcards.ts",
@@ -2148,15 +2056,6 @@
    ],
    "coberto_por_teste": true
   },
-  "useVideoKeyboard": {
-   "arquivo": "src/hooks/useVideoKeyboard.ts",
-   "linhas": 63,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
-   "coberto_por_teste": false
-  },
   "useVideoOffline": {
    "arquivo": "src/hooks/useVideoOffline.ts",
    "linhas": 157,
@@ -2166,15 +2065,6 @@
    "usado_por": [
     "src/pages/LessonPlayer.tsx"
    ],
-   "coberto_por_teste": false
-  },
-  "useVideoShortcuts": {
-   "arquivo": "src/hooks/useVideoShortcuts.ts",
-   "linhas": 200,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "usado_por": [],
    "coberto_por_teste": false
   },
   "useViewMode": {

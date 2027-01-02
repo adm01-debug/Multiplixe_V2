@@ -1,18 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
- "total": 250,
+ "total": 240,
  "orfaos": [
-  "src/components/command/SearchResultGroup.tsx",
-  "src/components/course/CourseProgress3D.tsx",
-  "src/components/dialogs/ConfirmExitDialog.tsx",
-  "src/components/gamification/AchievementBadge.tsx",
-  "src/components/gamification/DepartmentRanking.tsx",
-  "src/components/gamification/WeeklyGoalTracker.tsx",
-  "src/components/gamification/XPAnimations.tsx",
-  "src/components/landing/GlobalSearchHint.tsx",
-  "src/components/notifications/SmartReminders.tsx",
-  "src/components/stats/LearningStats.tsx",
   "src/components/ui/ActionFeedback.tsx",
   "src/components/ui/Banner.tsx",
   "src/components/ui/breadcrumb.tsx",
@@ -1094,19 +1084,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/command/SearchResultGroup.tsx",
-   "exports": [
-    "QuickNavGroup",
-    "SearchResultGroup"
-   ],
-   "linhas": 84,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/CommandPalette.tsx",
    "exports": [],
    "linhas": 182,
@@ -1132,16 +1109,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/course/CourseProgress3D.tsx",
-   "exports": [],
-   "linhas": 173,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/course/StudyScheduler.tsx",
@@ -1222,16 +1189,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/dialogs/ConfirmExitDialog.tsx",
-   "exports": [],
-   "linhas": 56,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/discussions/CourseDiscussions.tsx",
@@ -1346,18 +1303,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/gamification/AchievementBadge.tsx",
-   "exports": [
-    "AchievementProgress"
-   ],
-   "linhas": 214,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/gamification/DailyChallenges.tsx",
    "exports": [],
    "linhas": 483,
@@ -1386,18 +1331,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/gamification/DepartmentRanking.tsx",
-   "exports": [],
-   "linhas": 152,
-   "hooks": [
-    "useDepartmentLeaderboard"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/gamification/SeasonalEventBanner.tsx",
    "exports": [],
    "linhas": 83,
@@ -1409,40 +1342,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/gamification/WeeklyGoalTracker.tsx",
-   "exports": [],
-   "linhas": 309,
-   "hooks": [
-    "useAuth",
-    "useEffect",
-    "useState"
-   ],
-   "tabelas": [
-    "user_lesson_progress",
-    "user_streaks",
-    "user_xp_history"
-   ],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
-   "arquivo": "src/components/gamification/XPAnimations.tsx",
-   "exports": [
-    "AnimatedXPCounter",
-    "FloatingBadge",
-    "PulsatingIcon",
-    "StreakFlame",
-    "XPProgressRing"
-   ],
-   "linhas": 320,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/goals/GoalsWidget.tsx",
@@ -1534,16 +1433,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/landing/GlobalSearchHint.tsx",
-   "exports": [],
-   "linhas": 56,
-   "hooks": [],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/landing/Header.tsx",
@@ -1969,20 +1858,6 @@
    "edges": [],
    "usado_por": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/components/notifications/SmartReminders.tsx",
-   "exports": [],
-   "linhas": 266,
-   "hooks": [
-    "useAuth",
-    "useEffect",
-    "useState"
-   ],
-   "tabelas": [],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/components/onboarding/OnboardingTutorial.tsx",
@@ -2632,27 +2507,6 @@
    "orfao": false
   },
   {
-   "arquivo": "src/components/stats/LearningStats.tsx",
-   "exports": [],
-   "linhas": 271,
-   "hooks": [
-    "useAuth",
-    "useEffect",
-    "useState"
-   ],
-   "tabelas": [
-    "certificates",
-    "user_achievements",
-    "user_course_progress",
-    "user_lesson_progress",
-    "user_streaks",
-    "user_xp"
-   ],
-   "edges": [],
-   "usado_por": 0,
-   "orfao": true
-  },
-  {
    "arquivo": "src/components/StreakCelebration.tsx",
    "exports": [],
    "linhas": 109,
@@ -2715,7 +2569,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 66,
+   "usado_por": 64,
    "orfao": false
   },
   {
@@ -2761,7 +2615,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 147,
+   "usado_por": 145,
    "orfao": false
   },
   {
@@ -2850,7 +2704,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -2937,7 +2791,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -3112,7 +2966,7 @@
    "hooks": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -3268,7 +3122,7 @@
    "edges": [
     "detect-new-device"
    ],
-   "usado_por": 77,
+   "usado_por": 72,
    "orfao": false
   },
   {

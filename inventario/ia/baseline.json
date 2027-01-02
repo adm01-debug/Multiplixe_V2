@@ -2,10 +2,11 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.",
  "format_version": 1,
  "git": {
-  "commit": "0fd81f6bea00004ee791ecae8b38a1c34b99e750",
+  "commit": "d5b74ea29fa65b5094acc1f8a2840358faf0af23",
   "branch": "claude/chore-E071-orfaos-270102-1336",
-  "data_commit": "2027-01-02T10:55:32-03:00",
+  "data_commit": "2027-01-02T12:45:35-03:00",
   "ultimos_commits": [
+   "d5b74ea chore(orfaos): retira hooks de cache sem uso e registra a Onda 4 (E070, E074)",
    "0fd81f6 chore(ci): rodar a suíte Vitest no CI e corrigir os 2 testes quebrados (#167)",
    "36390d0 chore(test): eleva testTimeout do Vitest para 30s (#170)",
    "83d4978 fix(hooks): evita atualização de estado após desmontagem em useStreaks, useUserXP e useUserPreferences (#169)",
@@ -14,8 +15,7 @@
    "0a0e6dd chore: registra E006 e E007 como concluidas no plano e no progresso (#165)",
    "5cede85 test(E007): teste que impede a volta do defeito dos hooks na tela de aula (#164)",
    "ce2fafc docs: plano de execução em 200 etapas (docs/plano-execucao-2026-12-25) (#163)",
-   "5b985c1 fix: move guarda de saida para antes dos retornos antecipados na tela de aula (#162)",
-   "b92a7a9 docs: auditoria técnica com nota medida e plano em 3 ondas (#161)"
+   "5b985c1 fix: move guarda de saida para antes dos retornos antecipados na tela de aula (#162)"
   ],
   "arquivos_mais_mudados_90d": [
    {
@@ -24,19 +24,19 @@
    },
    {
     "arquivo": "inventario/estado/schema-declarado.json",
-    "mudancas": 36
+    "mudancas": 37
    },
    {
     "arquivo": "inventario/ia/baseline.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "inventario/ia/INDEX.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "inventario/ia/manifest.json",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -44,15 +44,15 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/componentes.json",
-    "mudancas": 25
+    "mudancas": 26
    },
    {
     "arquivo": "inventario/ia/grafo.json",
-    "mudancas": 22
+    "mudancas": 23
    },
    {
     "arquivo": "docs/agentes/regras-dominio.md",
@@ -60,7 +60,7 @@
    },
    {
     "arquivo": "inventario/ia/hooks.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "src/lib/i18n.ts",
@@ -101,11 +101,11 @@
   ]
  },
  "contagens": {
-  "arquivos": 704,
-  "arquivos_de_codigo": 550,
-  "linhas_de_codigo": 77331,
-  "componentes": 250,
-  "hooks": 141,
+  "arquivos": 689,
+  "arquivos_de_codigo": 535,
+  "linhas_de_codigo": 74869,
+  "componentes": 240,
+  "hooks": 132,
   "paginas": 28,
   "testes": 107,
   "edge_functions": 13,
@@ -134,8 +134,8 @@
   "postcss.config.js": 1,
   "progress.txt": 1,
   "src/App.tsx": 1,
-  "src/components": 274,
-  "src/hooks": 73,
+  "src/components": 264,
+  "src/hooks": 68,
   "src/index.css": 1,
   "src/integrations": 3,
   "src/lib": 39,
@@ -311,9 +311,9 @@
   "preview": "vite preview"
  },
  "alertas": {
-  "componentes_orfaos": 24,
+  "componentes_orfaos": 14,
   "componentes_com_nome_duplicado": 3,
-  "hooks_sem_uso": 14,
+  "hooks_sem_uso": 5,
   "ciclos_de_import": 0,
   "problemas_de_rota": 0,
   "edges_sem_chamador": 3,

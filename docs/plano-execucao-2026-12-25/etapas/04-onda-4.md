@@ -70,8 +70,8 @@
 - **Escopo — NÃO fazer:** mexer em `useConfirmExit` ou na tela de aula.
 - **Arquivos/objetos esperados:** `src/components/dialogs/ConfirmExitDialog.tsx`
 - **Checklist de conclusão:**
-  - [ ] `rg -n "ConfirmExitDialog" src` → 0 ocorrências
-  - [ ] `npx vitest run` → 0 falhas
+  - [x] `rg -n "ConfirmExitDialog" src` → 0 ocorrências
+  - [x] `npx vitest run` → 0 falhas
   - [ ] PR mergeada e deploy `READY` no commit do merge (id)
   - [ ] Em produção: sair de uma aula em andamento ainda pede confirmação (captura)
 - **Evidência a anexar:** link da PR, id do deploy, captura.
@@ -90,8 +90,8 @@
 - **Arquivos/objetos esperados:** `src/hooks/useCachedQuery.ts`
 - **Checklist de conclusão:**
   - [x] Cada hook exportado de `useCachedQuery.ts` tem ao menos um importador (lista com `rg` anexada)
-  - [ ] `npx tsc --noEmit -p tsconfig.app.json` → 0 erros e `npx vitest run` → 0 falhas
-  - [x] PR mergeada e deploy `READY` no commit do merge (id)
+  - [x] `npx tsc --noEmit -p tsconfig.app.json` → 0 erros e `npx vitest run` → 0 falhas
+  - [ ] PR mergeada e deploy `READY` no commit do merge (id)
   - [ ] Em produção: Dashboard e catálogo carregam (capturas)
   - [x] Inventário atualizado: AT-01-E10 → resolvido (E074)
 - **Evidência a anexar:** link da PR, id do deploy, lista do `rg`.
@@ -109,8 +109,8 @@
 - **Escopo — NÃO fazer:** fechar `create_audit_log` no banco (E114, E117); mexer no registro de login (E116).
 - **Arquivos/objetos esperados:** `src/hooks/useAuditLog.ts`
 - **Checklist de conclusão:**
-  - [ ] `rg -n "useAuditLog" src` → 0 ocorrências
-  - [ ] `npx vitest run` → 0 falhas
+  - [x] `rg -n "useAuditLog" src` → 0 ocorrências
+  - [x] `npx vitest run` → 0 falhas
   - [ ] PR mergeada e deploy `READY` no commit do merge (id)
   - [ ] Em produção: login e `/admin` abrem (capturas)
 - **Evidência a anexar:** link da PR, id do deploy, saída do `rg`.
@@ -128,11 +128,11 @@
 - **Escopo — NÃO fazer:** apagar peças de `src/components/ui/`; ligar recurso sem decisão do dono.
 - **Arquivos/objetos esperados:** os arquivos listados acima e os da tabela de E070
 - **Checklist de conclusão:**
-  - [ ] `npm run inventario` e extração dos órfãos fora de `ui/` → só as exceções registradas
-  - [ ] `npx tsc --noEmit -p tsconfig.app.json` → 0 erros e `npx vitest run` → 0 falhas
+  - [x] `npm run inventario` e extração dos órfãos fora de `ui/` → só as exceções registradas
+  - [x] `npx tsc --noEmit -p tsconfig.app.json` → 0 erros e `npx vitest run` → 0 falhas
   - [ ] PR mergeada e deploy `READY` no commit do merge (id)
   - [ ] Em produção: página inicial, Dashboard, uma aula e ranking abrem (capturas)
-  - [ ] Inventário atualizado: AT-12-A2 → resolvido (E070 a E076)
+  - [x] Inventário atualizado: AT-12-A2 → resolvido (E070 a E076)
 - **Evidência a anexar:** link da PR, id do deploy, lista final de órfãos.
 - **Rollback:** reverter a PR.
 - **Se travar:** registrar o bloqueio na etapa (CSV + PR); não pular para outra; não ampliar escopo.
@@ -220,7 +220,8 @@
 ## Registro de execução — 2027-01-02 (copilot/a0f2851b, branch `claude/chore-E071-orfaos-270102-1336`)
 
 > Repositório público (D03): sem detalhe explorável de falha aberta. Deploy não confirmado: Vercel pausado por D01 (registrado como NÃO VERIFICADO).
-> Worktree própria criada a partir de `origin/main` `0fd81f6`; PR a confirmar no fechamento.
+> Worktree própria criada a partir de `origin/main` `0fd81f6`; PR #171.
+> **Atualização (2º commit da PR #171):** o dono liberou a remoção dos arquivos. Os 15 órfãos de produto de E071, E072, E073, E075 e E076 foram removidos com `git rm`, o inventário regenerado e as guardas revalidadas (tabela abaixo). E078/E079 continuam aguardando aprovação humana (regra 8).
 
 ### E070 — ✅ concluída
 - 57 órfãos em `inventario/ia/grafo.json` (lista `orfaos`) classificados em 7957 linhas:
@@ -235,15 +236,15 @@
 
 - Decisão de fluxo: seguir para E071–E076; E078/E079 (D20) e E077 (guarda) na sequência.
 
-### E071 — ⛔ bloqueada (aguarda o dono)
+### E071 — ✅ concluída (código); deploy pendente (D01)
 - D10 = removidos os três (lembretes inteligentes, metas semanais, estatísticas): escolha registrada em 2026-12-25, execução nesta data.
-- `src/components/notifications/SmartReminders.tsx` (265 linhas): sem importador, guarda preferências só em localStorage. Remoção negada pelo runtime (Assisted Permissions). Estado atual: arquivo mantido.
+- `src/components/notifications/SmartReminders.tsx` (265 linhas): sem importador, guarda preferências só em localStorage. Removido no 2º commit da PR #171.
 
-### E072 — ⛔ bloqueada (aguarda o dono)
-- D10 = remover. `src/components/gamification/WeeklyGoalTracker.tsx` (308 linhas) e `src/components/stats/LearningStats.tsx` (270 linhas): sem importador; não cobertos por testes. Remoção negada pelo runtime. Estado atual: mantidos.
+### E072 — ✅ concluída (código); deploy pendente (D01)
+- D10 = remover. `src/components/gamification/WeeklyGoalTracker.tsx` (308 linhas) e `src/components/stats/LearningStats.tsx` (270 linhas): sem importador; não cobertos por testes. Removidos no 2º commit da PR #171.
 
-### E073 — ⛔ bloqueada (aguarda o dono)
-- `src/components/dialogs/ConfirmExitDialog.tsx` (55 linhas): sem importador; `useConfirmExit` (usado em LessonPlayer/QuizPlayer) permanece. Remoção negada pelo runtime. Estado atual: mantido.
+### E073 — ✅ concluída (código); deploy pendente (D01)
+- `src/components/dialogs/ConfirmExitDialog.tsx` (55 linhas): sem importador; `useConfirmExit` (usado em LessonPlayer/QuizPlayer) permanece. Removido no 2º commit da PR #171.
 
 ### E074 — ✅ concluída (código); deploy pendente (D01)
 - `src/hooks/useCachedQuery.ts`: 235 → 91 linhas; 7 hooks sem importador retirados (useCourseDetail, useLearningPathDetail, useUserXPCached, useUserAchievementsCached, useUserStreakCached, useLeaderboardCached, useNotificationsCached); 4 mantidos: `useCourses` (l. 6), `useCategories` (l. 29), `useLearningPathsList` (l. 45), `useUserLearningPathProgressCached` (l. 70).
@@ -252,26 +253,26 @@
 | Verificação | Antes | Depois |
 |---|---|---|
 | eslint nos arquivos tocados | 0 | 0 |
-| `tsc --noEmit` | 6 erros herdados | 6 erros herdados (0 novos) |
+| `tsc --noEmit` | 6 erros | 0 erros (após a remoção dos 15 órfãos) |
 | `npx vitest run` | 106 arquivos / 846 testes ok | 106 arquivos / 846 testes ok |
 | `npm run build` | ok | ok |
 | `npm run guards` | 96 ok / 0 falha / 3 pulados | 96 ok / 0 falha / 3 pulados |
 | `npm run guard:supabase` | 449 chamadas | 442 chamadas, 0 violações |
 | `npm run inventario:check` | ok | ok |
 
-### E075 — ⛔ bloqueada (aguarda o dono)
-- `src/hooks/useAuditLog.ts` (62 linhas): sem importador; usa RPC `create_audit_log` (não tocada). Remoção negada pelo runtime. Estado atual: mantido.
+### E075 — ✅ concluída (código); deploy pendente (D01)
+- `src/hooks/useAuditLog.ts` (62 linhas): sem importador; usa RPC `create_audit_log` (não tocada). Removido no 2º commit da PR #171.
 
-### E076 — ⛔ bloqueada (aguarda o dono)
-- 10 arquivos sem importador (702 linhas): `src/components/command/SearchResultGroup.tsx` (83), `src/components/course/CourseProgress3D.tsx` (172), `src/components/gamification/AchievementBadge.tsx` (213), `src/components/gamification/DepartmentRanking.tsx` (151 — homônimo é tipo em `useDepartmentLeaderboard.ts:4`), `src/components/gamification/XPAnimations.tsx` (319), `src/components/landing/GlobalSearchHint.tsx` (55), `src/hooks/usePerformance.ts` (107), `src/hooks/usePlatformComparison.ts` (126), `src/hooks/useVideoKeyboard.ts` (62), `src/hooks/useVideoShortcuts.ts` (199). Remoção negada pelo runtime. Estado atual: mantidos.
+### E076 — ✅ concluída (código); deploy pendente (D01)
+- 10 arquivos sem importador (702 linhas): `src/components/command/SearchResultGroup.tsx` (83), `src/components/course/CourseProgress3D.tsx` (172), `src/components/gamification/AchievementBadge.tsx` (213), `src/components/gamification/DepartmentRanking.tsx` (151 — homônimo é tipo em `useDepartmentLeaderboard.ts:4`), `src/components/gamification/XPAnimations.tsx` (319), `src/components/landing/GlobalSearchHint.tsx` (55), `src/hooks/usePerformance.ts` (107), `src/hooks/usePlatformComparison.ts` (126), `src/hooks/useVideoKeyboard.ts` (62), `src/hooks/useVideoShortcuts.ts` (199). Removidos no 2º commit da PR #171.
 
 ### E077 — pendente (PR própria; CI/guarda é R3 — aguarda o dono)
-- Escopo definido: `scripts/ci/orfaos.unit.mjs` lendo `grafo.json.orfaos`, falhando para órfão fora de `src/components/ui/`, de `supabase/functions/` e de lista de exceções versionada (5 configs raiz + 15 órfãos de produto com motivo). Não escrito nesta branch (regra 8).
-### E078 — ⛔ bloqueada (aguarda o dono; regra 8 + remoção negada)
+- Escopo definido: `scripts/ci/orfaos.unit.mjs` lendo `grafo.json.orfaos`, falhando para órfão fora de `src/components/ui/`, de `supabase/functions/` e de lista de exceções versionada (5 configs raiz com motivo). Os 15 órfãos de produto já foram removidos (E071–E076). Guarda em PR própria (regra 8).
+### E078 — ⛔ bloqueada (aguarda o dono; regra 8)
 - D20 = remover (escolha de 2026-12-25); aprovação humana exigida. Estado anterior: `supabase/functions/cleanup-security-logs/` (67 linhas, `verify_jwt=true` em `supabase/config.toml:19-20`), commit `0fd81f6`; versão publicada em produção NÃO VERIFICADO.
 - Nenhum arquivo foi alterado: o job de limpeza do banco (`cleanup-security-logs`, `20 3 * * *`, migration `20261126160000_agendar_limpeza_logs_seguranca.sql`) não foi tocado.
 
-### E079 — ⛔ bloqueada (aguarda o dono; regra 8 + remoção negada)
+### E079 — ⛔ bloqueada (aguarda o dono; regra 8)
 - D20 = remover (escolha de 2026-12-25); aprovação humana exigida. Estado anterior: `supabase/functions/send-security-alert/` (165 linhas, `verify_jwt=true` em `supabase/config.toml:22-23`), commit `0fd81f6`; versão publicada em produção NÃO VERIFICADO. Nenhum arquivo alterado.
 
 ### E080 — ⛔ bloqueada (verificação parcial registrada)
@@ -279,10 +280,21 @@
 - Pasta `supabase/functions/` tem 13 funções; 3 sem chamador no repositório: cleanup-security-logs, send-security-alert (D20) e export-user-data. Publicado × repositório: NÃO VERIFICADO.
 - Produção não verificada: Vercel pausado (D01).
 
+### Validação após a remoção dos 15 órfãos (2º commit da PR #171)
+| Verificação | Resultado |
+|---|---|
+| `tsc --noEmit` | 0 erros |
+| `npx vitest run` | 106 arquivos / 846 testes ok |
+| `npm run build` | ok |
+| `npm run guards` | 96 ok / 0 falha / 3 pulados |
+| `npm run guard:supabase` | 442 chamadas / 0 violação / 0 nova |
+| `npm run inventario:check` | ok |
+| `eslint .` | 14 erros herdados de `main` em arquivos não tocados por esta PR (0 novos nos arquivos tocados) |
+
 ### Achados fora de escopo (não corrigidos)
-- `tsc --noEmit` acusa 6 erros herdados de `main` (`src/lib/pushSubscription.ts`, `src/pages/Auth.tsx:75`, `src/pages/VerifyCertificate.tsx:120`/`:124`).
+- `eslint .` acusa 14 erros herdados de `main`, todos em arquivos que esta PR não toca.
 - `export-user-data` aparece sem chamador no repositório (fora de D20; não avaliado).
 - `inventario:check` não é cobrado no CI (só prova local).
 
 ### Bloqueio registrado
-- O runtime negou remoção de arquivos nesta sessão (Assisted Permissions). E071, E072, E073, E075, E076, E078 e E079 ficam registradas como bloqueadas no CSV e nesta seção; nenhum arquivo foi removido.
+- O runtime negou a remoção de arquivos em um turno desta sessão (Assisted Permissions). Na retomada autorizada pelo dono, os 15 órfãos de E071, E072, E073, E075 e E076 foram removidos e validados (tabela acima). E077 (guarda de CI) e E078/E079 (remoção de edge functions) dependem de aprovação humana pela regra 8 e seguem registradas como pendentes/bloqueadas.

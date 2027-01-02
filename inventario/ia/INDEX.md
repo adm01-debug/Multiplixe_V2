@@ -2,7 +2,7 @@
 
 > GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — nao editar a mao; sera sobrescrito.
 
-Commit: `0fd81f6bea00004ee791ecae8b38a1c34b99e750` · branch `claude/chore-E071-orfaos-270102-1336` · 2027-01-02T10:55:32-03:00
+Commit: `d5b74ea29fa65b5094acc1f8a2840358faf0af23` · branch `claude/chore-E071-orfaos-270102-1336` · 2027-01-02T12:45:35-03:00
 
 ## Como usar
 
@@ -21,10 +21,10 @@ Commit: `0fd81f6bea00004ee791ecae8b38a1c34b99e750` · branch `claude/chore-E071-
 
 | | |
 |---|---|
-| arquivos (codigo) | 704 (550) |
-| linhas de codigo | 77331 |
+| arquivos (codigo) | 689 (535) |
+| linhas de codigo | 74869 |
 | paginas / rotas | 28 / 28 |
-| componentes / hooks | 250 / 141 |
+| componentes / hooks | 240 / 132 |
 | arquivos de teste | 107 |
 | edge functions | 13 |
 | tabelas / migrations | 77 / 102 |
@@ -113,28 +113,28 @@ Commit: `0fd81f6bea00004ee791ecae8b38a1c34b99e750` · branch `claude/chore-E071-
 
 ## Hubs (mais importados)
 
-- `src/components/ui/button.tsx` (147)
-- `src/integrations/supabase/client.ts` (116)
-- `src/hooks/useAuth.tsx` (77)
-- `src/components/ui/card.tsx` (73)
-- `src/lib/utils.ts` (70)
-- `src/components/ui/badge.tsx` (66)
+- `src/components/ui/button.tsx` (145)
+- `src/integrations/supabase/client.ts` (112)
+- `src/hooks/useAuth.tsx` (72)
+- `src/components/ui/card.tsx` (69)
+- `src/lib/utils.ts` (69)
+- `src/components/ui/badge.tsx` (64)
 - `src/components/ui/input.tsx` (43)
 - `src/components/ui/dialog.tsx` (39)
-- `src/components/ui/label.tsx` (29)
-- `src/components/ui/progress.tsx` (25)
+- `src/components/ui/label.tsx` (28)
+- `src/components/ui/textarea.tsx` (25)
 
 ## Mexido nos ultimos 90 dias
 
 - `PLANO_IMPLEMENTACAO_PENDENTES.md` (61)
-- `inventario/estado/schema-declarado.json` (36)
-- `inventario/ia/baseline.json` (29)
-- `inventario/ia/INDEX.md` (29)
-- `inventario/ia/manifest.json` (29)
+- `inventario/estado/schema-declarado.json` (37)
+- `inventario/ia/baseline.json` (30)
+- `inventario/ia/INDEX.md` (30)
+- `inventario/ia/manifest.json` (30)
 - `src/integrations/supabase/types.ts` (28)
-- `inventario/estado/rotas.json` (25)
-- `inventario/ia/componentes.json` (25)
-- `inventario/ia/grafo.json` (22)
+- `inventario/estado/rotas.json` (26)
+- `inventario/ia/componentes.json` (26)
+- `inventario/ia/grafo.json` (23)
 - `docs/agentes/regras-dominio.md` (20)
 
 ## Scripts npm

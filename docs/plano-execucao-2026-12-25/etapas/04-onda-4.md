@@ -266,8 +266,14 @@
 ### E076 — ✅ concluída (código); deploy pendente (D01)
 - 10 arquivos sem importador (702 linhas): `src/components/command/SearchResultGroup.tsx` (83), `src/components/course/CourseProgress3D.tsx` (172), `src/components/gamification/AchievementBadge.tsx` (213), `src/components/gamification/DepartmentRanking.tsx` (151 — homônimo é tipo em `useDepartmentLeaderboard.ts:4`), `src/components/gamification/XPAnimations.tsx` (319), `src/components/landing/GlobalSearchHint.tsx` (55), `src/hooks/usePerformance.ts` (107), `src/hooks/usePlatformComparison.ts` (126), `src/hooks/useVideoKeyboard.ts` (62), `src/hooks/useVideoShortcuts.ts` (199). Removidos no 2º commit da PR #171.
 
-### E077 — pendente (PR própria; CI/guarda é R3 — aguarda o dono)
-- Escopo definido: `scripts/ci/orfaos.unit.mjs` lendo `grafo.json.orfaos`, falhando para órfão fora de `src/components/ui/`, de `supabase/functions/` e de lista de exceções versionada (5 configs raiz com motivo). Os 15 órfãos de produto já foram removidos (E071–E076). Guarda em PR própria (regra 8).
+### E077 — 🟡 guarda escrita e validada localmente; merge/CI aguardam o dono (regra 8)
+- Escrito: `scripts/ci/orfaos.unit.mjs` (lê `grafo.json.orfaos`, reprova órfão fora de `src/components/ui/` e `supabase/functions/`) e `scripts/ci/orfaos-excecoes.txt` (5 configs da raiz, uma por linha, `caminho | motivo`). Documentado em `scripts/ci/README.md`. Nenhum workflow alterado.
+- Validação local (worktree sobre `a640135`, com os 15 órfãos de E071–E076 removidos): `node --test scripts/ci/orfaos.unit.mjs` → 4 ok / 0 falha; `npm run guards` → 100 ok / 0 falha / 3 pulados. `eslint scripts/ci/orfaos.unit.mjs` → 0 erro.
+- Pronto na branch `claude/chore-E071-orfaos-270102-1336` como 3º commit (ainda **só local**: o push foi negado pelo runtime; CI é regra 8). Na `main` de hoje (`0fd81f6`) o grafo tem 57 órfãos, então a guarda só fica verde depois que a PR #171 for mergeada — por isso ela entra nesta PR, não em PR separada.
+- [x] guarda escrita e verde localmente
+- [ ] push liberado pelo dono
+- [ ] PR de prova vermelha (arquivo novo sem importador reprova) e fechada
+- [ ] PR mergeada e `npm run guards` verde na `main` (AT-12-C2)
 ### E078 — ⛔ bloqueada (aguarda o dono; regra 8)
 - D20 = remover (escolha de 2026-12-25); aprovação humana exigida. Estado anterior: `supabase/functions/cleanup-security-logs/` (67 linhas, `verify_jwt=true` em `supabase/config.toml:19-20`), commit `0fd81f6`; versão publicada em produção NÃO VERIFICADO.
 - Nenhum arquivo foi alterado: o job de limpeza do banco (`cleanup-security-logs`, `20 3 * * *`, migration `20261126160000_agendar_limpeza_logs_seguranca.sql`) não foi tocado.

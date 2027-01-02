@@ -90,6 +90,22 @@ npm run guards
 | `supabase-usage-guard.unit.mjs` | vermelho e verde do guard, ratchet, `--prune-obsolete`, e se o repo real está limpo hoje |
 | `ai-context.unit.mjs` | gerador de contexto rodando de verdade: determinismo, hashes do manifest, ciclo de import, dívida medida, e se `inventario/ia/` commitado está em dia |
 | `a11y-input-labels.unit.mjs` | auditor de `<Input>` sem nome acessível (`id` com `<Label htmlFor>` ou `aria-label`) e de `htmlFor` órfão: fixture com o `>` do `onChange={e => ...}` e o `src` real hoje |
+| `orfaos.unit.mjs` | `grafo.orfaos` fora de `src/components/ui/` e `supabase/functions/`: nenhum arquivo sem importador fora de `scripts/ci/orfaos-excecoes.txt`, e toda exceção tem `caminho \| motivo` |
+
+## `orfaos.unit.mjs` — arquivo sem importador reprova (E077 / AT-12-C2)
+
+`inventario/ia/grafo.json` já lista os órfãos. O teste reprova a PR quando aparece um arquivo de
+código que ninguém importa e que não é ponto de entrada — o "pronto e desligado" não volta calado.
+Ficam fora do escopo os primitivos `src/components/ui/` (decisão E076) e `supabase/functions/`
+(outra frente). Exceções aceitas, uma por linha, em `scripts/ci/orfaos-excecoes.txt`:
+
+```text
+caminho | motivo
+```
+
+Só as configurações da raiz (`eslint.config.js`, `postcss.config.js`, `tailwind.config.ts`,
+`vite.config.ts`, `vitest.config.ts`) estão aceitas, cada uma com o motivo. Exceção sem motivo ou
+linha repetida também reprovam. Roda por `npm run guards`, sem mudar workflow.
 
 Cada arquivo mistura **fixture** (repo de brinquedo em `mkdtemp`, prova que o parser funciona) com
 **repo real** (prova que o arquivo commitado está sincronizado). Um parser que passa com fixture e

@@ -1,0 +1,12 @@
+# Orfaos aceitos no grafo do repositorio (E077).
+# Formato: caminho | motivo
+# Toda linha sem motivo faz o teste falhar. Nao inclua aqui arquivo que
+# deveria estar importado: importe onde deve ser usado ou remova de vez.
+#
+# Configuracao da raiz: consumida pelas ferramentas (bundler, lint, teste),
+# nao e importada por codigo.
+eslint.config.js | configuracao do ESLint na raiz; o eslintrc carrega por caminho, nao por import
+postcss.config.js | configuracao do PostCSS na raiz; carregada pelo Vite, nao importada
+tailwind.config.ts | configuracao do Tailwind na raiz; carregada pelo plugin do Vite
+vite.config.ts | configuracao do Vite na raiz; consumida pelo CLI do Vite
+vitest.config.ts | configuracao do Vitest na raiz; consumida pelo CLI do Vitest
